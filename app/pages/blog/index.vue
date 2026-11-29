@@ -1,6 +1,5 @@
 <script setup lang="ts">
 const { t, locale } = useI18n()
-const { public: { siteUrl } } = useRuntimeConfig()
 
 usePageSeo(() => ({
   title: t('blog.seoTitle'),
@@ -11,30 +10,40 @@ const { data: articles, status, error, refresh } = await useArticles()
 
 const split = computed(() => splitFeatured(articles.value ?? []))
 
-useHead(() => ({
-  script: [
+const { siteUrl, pageUrl, localeHomeUrl } = useJsonLdUrls()
+usePageJsonLd('blog-jsonld', () => {
+  const blogId = `${pageUrl.value}#blog`
+  return [
+    webPageNode({
+      type: 'CollectionPage',
+      url: pageUrl.value,
+      name: t('blog.seoTitle'),
+      description: t('blog.seoDescription'),
+      inLanguage: locale.value,
+      siteUrl,
+      localeHomeUrl: localeHomeUrl.value,
+      mainEntityId: blogId
+    }),
     {
-      key: 'blog-jsonld',
-      type: 'application/ld+json',
-      innerHTML: serializeJsonLd({
-        '@context': 'https://schema.org',
-        '@type': 'Blog',
-        'name': t('blog.sectionTitle'),
-        'inLanguage': locale.value,
-        'blogPost': [split.value.featured, ...split.value.rest].filter(a => a !== null).map(a => ({
-          '@type': 'BlogPosting',
-          'headline': a.title,
-          'url': canonicalArticleUrl(a.url),
-          'datePublished': a.publishedAt,
-          'description': a.excerpt,
-          'keywords': a.categories.join(', '),
-          ...(a.cover ? { image: a.cover } : {}),
-          'author': { '@type': 'Person', '@id': `${siteUrl}/#person`, 'name': 'Gabriel Faria' }
-        }))
-      })
+      '@type': 'Blog',
+      '@id': blogId,
+      'url': pageUrl.value,
+      'name': t('blog.sectionTitle'),
+      'inLanguage': locale.value,
+      'author': { '@id': personId(siteUrl) },
+      'blogPost': [split.value.featured, ...split.value.rest].filter(a => a !== null).map(a => ({
+        '@type': 'BlogPosting',
+        'headline': a.title,
+        'url': canonicalArticleUrl(a.url),
+        'datePublished': a.publishedAt,
+        'description': a.excerpt,
+        'keywords': a.categories.join(', '),
+        ...(a.cover ? { image: a.cover } : {}),
+        'author': { '@type': 'Person', '@id': personId(siteUrl), 'name': PERSON_NAME }
+      }))
     }
   ]
-}))
+})
 </script>
 
 <template>

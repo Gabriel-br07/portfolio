@@ -25,6 +25,21 @@ if (!page.value) {
 }
 
 usePageSeo(() => page.value)
+
+const { siteUrl, pageUrl, localeHomeUrl } = useJsonLdUrls()
+usePageJsonLd('home-jsonld', () => {
+  const doc = page.value
+  if (!doc) return []
+  return [webPageNode({
+    type: 'WebPage',
+    url: pageUrl.value,
+    name: doc.seo?.title || doc.title,
+    description: doc.seo?.description || doc.description,
+    inLanguage: locale.value,
+    siteUrl,
+    localeHomeUrl: localeHomeUrl.value
+  })]
+})
 </script>
 
 <template>

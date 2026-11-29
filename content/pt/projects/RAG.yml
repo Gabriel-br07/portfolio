@@ -1,5 +1,5 @@
 title: Sistema RAG para pesquisa em direito penal brasileiro
-description: "Sistema RAG ponta a ponta para pesquisa em direito penal brasileiro, desenvolvido em equipe como trabalho de conclusão de curso (TCC). Recupera e sintetiza precedentes de vários tribunais (STF, STJ, TRF4) combinando scraping automatizado, busca semântica com FAISS e OpenSearch e uma interface de chat feita com Nuxt 4 e Vue 3. Oferece consultas com RAG e consultas diretas ao LLM por meio de um serviço FastAPI."
+description: "Sistema RAG ponta a ponta para pesquisa em direito penal brasileiro, desenvolvido em equipe como trabalho de conclusão de curso (TCC). Recupera e sintetiza precedentes de vários tribunais (STF, STJ, TRF4 e SEEU) combinando scraping automatizado, busca semântica com FAISS e OpenSearch e uma interface de chat feita com Nuxt 4 e Vue 3. Oferece consultas com RAG e consultas diretas ao LLM por meio de um serviço FastAPI."
 image: /projects/rag.webp
 url: "https://github.com/LabTechUDF/RAG-TCC"
 tags: ["Vue", "Nuxt", "TypeScript", "FastAPI", "Python", "Scrapy", "Playwright", "FAISS", "OpenSearch", "Docker", "GitHub Actions"]

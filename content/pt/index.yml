@@ -1,6 +1,6 @@
 seo:
-  title: "Desenvolvedor Fullstack e Back-End"
-  description: "Bem-vindo ao portfólio de Gabriel Faria, desenvolvedor que cria soluções digitais confiáveis, sustentáveis e com impacto. Meu trabalho privilegia clareza, colaboração e software bem estruturado."
+  title: "Engenheiro de Software Backend"
+  description: "Portfólio de Gabriel Faria: backend com Python e TypeScript em integrações bancárias com idempotência, PostgreSQL multi-tenant, pipelines de dados e RAG."
 
 title: "Olá, eu sou Gabriel Faria"
 description: "Sou um desenvolvedor dedicado a criar experiências digitais que equilibram confiabilidade e usabilidade. Gosto de resolver problemas com design cuidadoso e código limpo."
@@ -12,9 +12,6 @@ hero:
       color: "neutral"
     - label: "Explorar GitHub"
       to: "https://github.com/Gabriel-br07"
-      color: "neutral"
-    - label: "Enviar e-mail"
-      to: "mailto:bielfaria2003@gmail.com"
       color: "neutral"
 
 about:
@@ -43,7 +40,7 @@ experience:
         color: "#0e7490"
         colorDark: "#22d3ee"
     - slug: "dwcorp"
-      position: "Desenvolvedor backend / full stack na"
+      position: "Desenvolvedor backend/full stack na"
       date: "jul. 2025 — jul. 2026"
       summary: "Fábrica de software com entregas full stack para clientes: backend, front-end, integrações, testes e CI/CD, com validação em produção após o deploy."
       highlights:

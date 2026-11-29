@@ -180,6 +180,23 @@ suite('prerendered pages match the sitemap', () => {
   })
 })
 
+suite('every sitemap page', () => {
+  const entries = built ? readSitemaps() : []
+
+  // A YAML value with an unquoted ": " parses as an object and silently drops the page text.
+  it('renders text content (no "[object Object]") with one h1 and a 70-165 char meta description', () => {
+    expect(entries.length).toBeGreaterThan(0)
+    for (const e of entries) {
+      const html = htmlFor(e.loc)
+      expect(html, `${e.loc} renders an object as text`).not.toContain('[object Object]')
+      expect(tags(html, /<(h1)[\s>]/g), `${e.loc} h1`).toHaveLength(1)
+      const description = tags(html, /<meta name="description" content="([^"]*)"/g)[0] ?? ''
+      expect(description.length, `${e.loc} description length`).toBeGreaterThanOrEqual(70)
+      expect(description.length, `${e.loc} description length`).toBeLessThanOrEqual(165)
+    }
+  })
+})
+
 suite('excluded pages', () => {
   it('keeps /speaking noindex', () => {
     const html = readFileSync(join(PUBLIC_DIR, 'speaking/index.html'), 'utf8')

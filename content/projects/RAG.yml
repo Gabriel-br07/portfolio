@@ -1,5 +1,5 @@
 title: RAG System for Brazilian Criminal Law Research
-description: "End-to-end RAG system for Brazilian criminal law research, built as a team final-year project (TCC). It retrieves and synthesizes legal precedents from multiple courts (STF, STJ, TRF4) by combining automated web scraping, semantic search with FAISS and OpenSearch, and a chat interface built with Nuxt 4 and Vue 3. It supports RAG-enhanced and direct LLM queries through a FastAPI service."
+description: "End-to-end RAG system for Brazilian criminal law research, built as a team final-year project (TCC). It retrieves and synthesizes legal precedents from multiple courts (STF, STJ, TRF4 and SEEU) by combining automated web scraping, semantic search with FAISS and OpenSearch, and a chat interface built with Nuxt 4 and Vue 3. It supports RAG-enhanced and direct LLM queries through a FastAPI service."
 image: /projects/rag.webp
 url: "https://github.com/LabTechUDF/RAG-TCC"
 tags: ["Vue", "Nuxt", "TypeScript", "FastAPI", "Python", "Scrapy", "Playwright", "FAISS", "OpenSearch", "Docker", "GitHub Actions"]

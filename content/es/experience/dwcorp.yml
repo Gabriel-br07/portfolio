@@ -1,5 +1,5 @@
 slug: "dwcorp"
-title: "Desarrollador full stack en DW Corp"
+title: "Desarrollador backend/full stack en DW Corp"
 description: "Desarrollador backend / full stack en DW Corp: autenticación segura, pagos con Stripe, caché Redis, CI/CD con Playwright y microservicios."
 themes:
   - title: "Autenticación y seguridad"

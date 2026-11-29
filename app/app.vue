@@ -18,40 +18,32 @@ const ogImageAlt = computed(() => t('seo.ogImageAlt', { jobTitle: t('seo.jobTitl
 // Home URL of the current locale, in the same form as the canonical (no trailing slash).
 const localeHomeUrl = computed(() => `${siteUrl}${localePath('/')}`.replace(/\/+$/, ''))
 
-// Person + WebSite structured data. `sameAs` is built from the public footer
-// profile links (mailto excluded), so social profiles stay in one place.
-const jsonLd = computed(() => ({
-  '@context': 'https://schema.org',
-  '@graph': [
-    {
-      '@type': 'Person',
-      '@id': `${siteUrl}/#person`,
-      'name': 'Gabriel Faria',
-      'jobTitle': t('seo.jobTitle'),
-      'description': t('seo.personDescription'),
-      'email': appConfig.global?.email,
-      'url': siteUrl,
-      'image': `${siteUrl}${appConfig.global?.picture?.dark ?? ''}`,
-      'knowsAbout': appConfig.global?.knowsAbout,
-      'worksFor': {
-        '@type': 'Organization',
-        'name': 'Oby Capital',
-        'url': 'https://www.obycapital.com.br/'
-      },
-      'sameAs': (appConfig.footer?.links ?? [])
-        .map(link => link.to)
-        .filter((to): to is string => typeof to === 'string' && to.startsWith('http'))
-    },
-    {
-      '@type': 'WebSite',
-      '@id': `${localeHomeUrl.value}/#website`,
-      'name': t('seo.siteTitle'),
-      'url': localeHomeUrl.value,
-      'inLanguage': locale.value,
-      'author': { '@id': `${siteUrl}/#person` }
-    }
-  ]
-}))
+// Current employer comes from the index content (the role whose period is open). Only the small
+// { name, url } object is returned, so the full index document never lands in the payload.
+const { data: employer } = await useAsyncData('current-employer', async () => {
+  const doc = await queryCollection('index').where('stem', '=', 'index').first()
+  return currentEmployer(doc?.experience.items ?? [])
+})
+
+// Person + WebSite structured data. Person carries no email; `sameAs` is SAME_AS (see shared/utils/profile.ts).
+const jsonLd = computed(() => graph([
+  personNode({
+    siteUrl,
+    jobTitle: t('seo.jobTitle'),
+    description: t('seo.personDescription'),
+    image: `${siteUrl}${appConfig.global?.picture?.dark ?? ''}`,
+    knowsAbout: appConfig.global?.knowsAbout ?? [],
+    worksFor: employer.value
+  }),
+  {
+    '@type': 'WebSite',
+    '@id': websiteId(localeHomeUrl.value),
+    'name': t('seo.siteTitle'),
+    'url': localeHomeUrl.value,
+    'inLanguage': locale.value,
+    'author': { '@id': personId(siteUrl) }
+  }
+]))
 
 useHead(() => ({
   meta: [
