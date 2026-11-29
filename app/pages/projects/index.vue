@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import type { ProjectCollectionItem } from '~/composables/useProjectsCollection'
+
 const route = useRoute()
 const { locale, t } = useI18n()
 const localePath = useLocalePath()
@@ -36,36 +38,50 @@ function onMailClick() {
 
 usePageSeo(() => page.value)
 
-// ItemList JSON-LD so search engines and LLMs can read the project catalogue.
-const projectsJsonLd = computed(() => ({
-  '@context': 'https://schema.org',
-  '@type': 'ItemList',
-  'itemListElement': (projects.value ?? []).map((project, index) => {
-    const isRepository = project.url.includes('github.com')
-    return {
-      '@type': 'ListItem',
-      'position': index + 1,
-      'item': {
-        '@type': isRepository ? 'SoftwareSourceCode' : 'CreativeWork',
-        'name': project.title,
-        'description': project.description,
-        'keywords': project.tags.join(', '),
-        'dateCreated': new Date(project.date).toISOString().slice(0, 10),
-        ...(isRepository ? { codeRepository: project.url } : { url: project.url })
-      }
-    }
-  })
-}))
+const { siteUrl, pageUrl, localeHomeUrl } = useJsonLdUrls()
 
-useHead(() => ({
-  script: [
+/** Slug of the internal case-study page (`/projects/<slug>`), from the content stem. */
+function caseSlug(project: ProjectCollectionItem): string {
+  return projectSlug((project as { stem?: string }).stem ?? '')
+}
+
+// CollectionPage + ItemList JSON-LD so search engines and LLMs can read the project catalogue.
+usePageJsonLd('projects-jsonld', () => {
+  const url = pageUrl.value
+  return [
+    webPageNode({
+      type: 'CollectionPage',
+      url,
+      name: page.value?.title ?? '',
+      description: page.value?.description,
+      inLanguage: locale.value,
+      siteUrl,
+      localeHomeUrl: localeHomeUrl.value,
+      mainEntityId: `${url}#projects`
+    }),
     {
-      key: 'projects-jsonld',
-      type: 'application/ld+json',
-      innerHTML: serializeJsonLd(projectsJsonLd.value)
+      '@type': 'ItemList',
+      '@id': `${url}#projects`,
+      'itemListElement': (projects.value ?? []).map((project, index) => {
+        const isRepository = project.url.includes('github.com')
+        return {
+          '@type': 'ListItem',
+          'position': index + 1,
+          'item': {
+            '@type': isRepository ? 'SoftwareSourceCode' : 'CreativeWork',
+            'name': project.title,
+            'description': project.description,
+            'keywords': project.tags.join(', '),
+            'dateCreated': new Date(project.date).toISOString().slice(0, 10),
+            'author': { '@id': personId(siteUrl) },
+            'url': `${siteUrl}${localePath(`/projects/${caseSlug(project)}`)}`,
+            ...(isRepository ? { codeRepository: project.url } : { sameAs: project.url })
+          }
+        }
+      })
     }
   ]
-}))
+})
 </script>
 
 <template>
@@ -117,7 +133,7 @@ useHead(() => ({
       >
         <UPageCard
           :title="project.title"
-          :to="project.url"
+          :to="localePath(`/projects/${caseSlug(project)}`)"
           orientation="horizontal"
           variant="naked"
           :reverse="index % 2 === 1"

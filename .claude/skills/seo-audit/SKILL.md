@@ -20,7 +20,7 @@ How SEO works in this Nuxt 4 portfolio, and the checklist for any page change.
 ## Per-page rule
 Every page sets SEO through the shared **`usePageSeo()`** composable (`app/composables/usePageSeo.ts`) — never hand-roll `useSeoMeta` with the `seo?.title ?? title` fallback again. It applies title/description (preferring a dedicated `seo:` block when present) in one call.
 
-- **Content-driven pages** (`index`, `projects`, `about`, `speaking`): pass the content `page` object. It prefers a dedicated `seo: { title, description }` block in the YAML, falling back to `title`/`description`.
+- **Content-driven pages** (`index`, `projects`, `about`): pass the content `page` object. It prefers a dedicated `seo: { title, description }` block in the YAML, falling back to `title`/`description`.
 - **i18n-string pages** (`books`, `blog`, error): pass `{ title: t('...seoTitle'), description: t('...seoDescription') }`. The key must exist in **all three** locale files (`i18n/locales/{en,pt,es}.json`).
 
 ## Images

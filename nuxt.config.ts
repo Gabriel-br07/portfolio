@@ -48,6 +48,22 @@ const experienceSlugs = (() => {
 })()
 const experienceRoutes = ['', '/pt', '/es'].flatMap(prefix => experienceSlugs.map(slug => `${prefix}/experience/${slug}`))
 
+// Project case-study slugs = file names in content/projects/ lowercased (same rule as `projectSlug` in app/utils/projects.ts).
+const projectSlugs = (() => {
+  let slugs: string[] = []
+  try {
+    slugs = readdirSync(fileURLToPath(new URL('./content/projects', import.meta.url)))
+      .filter(f => f.endsWith('.yml'))
+      .map(f => f.replace(/\.yml$/, '').toLowerCase())
+  } catch {
+    // handled below
+  }
+  // Fail loudly in CI: silently prerendering zero project pages would ship broken links.
+  if (!slugs.length && process.env.CI) throw new Error('No projects found in content/projects')
+  return slugs
+})()
+const projectRoutes = ['', '/pt', '/es'].flatMap(prefix => projectSlugs.map(slug => `${prefix}/projects/${slug}`))
+
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
@@ -107,6 +123,12 @@ export default defineNuxtConfig({
     '/pt/livros/': { redirect: { to: '/pt/books', statusCode: 308 } },
     '/es/livros': { redirect: { to: '/es/books', statusCode: 308 } },
     '/es/livros/': { redirect: { to: '/es/books', statusCode: 308 } },
+    '/speaking': { redirect: { to: '/about', statusCode: 308 } },
+    '/speaking/': { redirect: { to: '/about', statusCode: 308 } },
+    '/pt/speaking': { redirect: { to: '/pt/about', statusCode: 308 } },
+    '/pt/speaking/': { redirect: { to: '/pt/about', statusCode: 308 } },
+    '/es/speaking': { redirect: { to: '/es/about', statusCode: 308 } },
+    '/es/speaking/': { redirect: { to: '/es/about', statusCode: 308 } },
     '/blog': { isr: 3600 },
     '/pt/blog': { isr: 3600 },
     '/es/blog': { isr: 3600 }
@@ -129,12 +151,15 @@ export default defineNuxtConfig({
         '/es',
         '/llms.txt',
         '/llms-full.txt',
-        ...experienceRoutes
+        ...experienceRoutes,
+        ...projectRoutes
       ],
       crawlLinks: true,
       // The crawler also finds `/pt/` and `/es/`; on Vercel that trailing-slash copy replaces the
       // `/pt` and `/es` static overrides, so the real URLs fall through to the SSR function and 404.
-      ignore: [/^\/(pt|es)\/$/]
+      // Redirect routeRules make i18n generate double-prefixed client routes (`/pt/es/speaking`) and
+      // `/{pt,es}/sitemap.xml` shells; they are empty indexable pages, so they are never prerendered.
+      ignore: [/^\/(pt|es)\/$/, /^\/(pt|es)\/(pt|es)(\/|$)/, /^\/(pt|es)\/sitemap\.xml/]
     }
   },
 
@@ -196,9 +221,7 @@ export default defineNuxtConfig({
     domains: ['dwcorp.com.br']
   },
 
-  // Speaking events are placeholders for now: keep the page out of the sitemap
-  // (the page itself sets noindex via `useRobotsRule`). Remove once real events are listed.
-  // `/livros*` are 308 redirects to `/books` (see routeRules), never canonical URLs.
+  // `/speaking*` and `/livros*` are 308 redirects (see routeRules), never canonical URLs.
   // Images are not listed: the auto-discovered ones are decorative icons/avatars.
   sitemap: {
     exclude: [

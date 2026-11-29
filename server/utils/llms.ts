@@ -2,6 +2,8 @@ import en from '../../i18n/locales/en.json'
 import { PERSON_NAME, PROFILE_LINKS } from '../../shared/utils/profile'
 
 export interface LlmsProject {
+  /** Case-study page slug (`/projects/<slug>`), when the project has one. */
+  slug?: string
   title: string
   description: string
   url: string
@@ -95,7 +97,7 @@ export function buildLlmsTxt(input: LlmsInput): string {
     '',
     `- [Home](${siteUrl}/): introduction, work experience and technologies`,
     `- [About](${siteUrl}/about): background and interests`,
-    `- [Projects](${siteUrl}/projects): selected projects with stack and links`,
+    `- [Projects](${siteUrl}/projects): selected projects with stack and links, each with a case study`,
     `- [Books](${siteUrl}/books): recommended software engineering books`,
     `- [Blog](${siteUrl}/blog): articles on software engineering, cloud and Vue, published on Arandu`,
     `- [Full content](${siteUrl}/llms-full.txt): full text of each work experience case study`,
@@ -106,7 +108,8 @@ export function buildLlmsTxt(input: LlmsInput): string {
     '',
     ...input.projects.map((project) => {
       const stack = project.tags.length ? ` Stack: ${project.tags.join(', ')}.` : ''
-      return `- [${project.title}](${project.url}): ${firstSentence(project.description)}${stack}`
+      const caseStudy = project.slug ? ` ([case study](${siteUrl}/projects/${project.slug}))` : ''
+      return `- [${project.title}](${project.url}): ${firstSentence(project.description)}${stack}${caseStudy}`
     }),
     '',
     '## Experience',

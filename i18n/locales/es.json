@@ -114,6 +114,19 @@
     "outcome": "Resultado",
     "stack": "Stack"
   },
+  "projectCase": {
+    "problem": "Problema",
+    "role": "Mi rol",
+    "decisions": "Decisiones clave",
+    "outcome": "Resultado",
+    "stack": "Stack",
+    "links": "Enlaces",
+    "viewProject": "Ver proyecto",
+    "viewRepository": "Repositorio en GitHub",
+    "backToProjects": "Volver a proyectos",
+    "breadcrumbHome": "Inicio",
+    "breadcrumbProjects": "Proyectos"
+  },
   "experience": {
     "highlights": "Destacados",
     "readFull": "Leer completo",
@@ -139,10 +152,6 @@
   "locale": {
     "ariaSwitch": "Cambiar idioma",
     "viewProject": "Ver proyecto"
-  },
-  "speaking": {
-    "listen": "Escuchar",
-    "watch": "Ver"
   },
   "contactModal": {
     "title": "Hablemos",

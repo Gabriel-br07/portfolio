@@ -3,6 +3,7 @@ import type { NavigationMenuItem } from '@nuxt/ui'
 export function useNavLinks(): ComputedRef<NavigationMenuItem[]> {
   const { t } = useI18n()
   const localePath = useLocalePath()
+  const route = useRoute()
 
   return computed(() => [
     {
@@ -13,7 +14,8 @@ export function useNavLinks(): ComputedRef<NavigationMenuItem[]> {
     {
       label: t('nav.projects'),
       icon: 'i-lucide-folder',
-      to: localePath('/projects')
+      to: localePath('/projects'),
+      active: isSectionActive(route.path, localePath('/projects'))
     },
     {
       label: t('nav.blog'),
