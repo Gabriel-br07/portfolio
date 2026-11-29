@@ -3,7 +3,7 @@ const route = useRoute()
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
 const { track } = useAnalytics()
-const { public: { siteUrl } } = useRuntimeConfig()
+const { siteUrl, pageUrl, localeHomeUrl } = useJsonLdUrls()
 
 const slug = computed(() => String(route.params.slug))
 const { data } = await useExperienceCase(slug)
@@ -31,69 +31,48 @@ const spy = useScrollSpy(() => (data.value?.detail.themes ?? []).map((_, i) => `
 
 const breadcrumbs = computed(() => [
   { label: t('experience.breadcrumbHome'), to: localePath('/') },
-  { label: t('experience.breadcrumbExperience'), to: `${localePath('/')}#experience` },
+  { label: t('experience.breadcrumbExperience'), to: localePath('/experience') },
   { label: data.value?.item.company?.name ?? '' }
 ])
 
-const jsonLd = computed(() => {
-  const url = `${siteUrl}${route.path.replace(/\/+$/, '')}`
-  // Same form as `localeHomeUrl` in app/app.vue, so `isPartOf` points at the existing WebSite node.
-  const localeHome = `${siteUrl}${localePath('/')}`.replace(/\/+$/, '')
+// Same URL forms as app.vue, so `isPartOf` and the breadcrumb Home item point at existing nodes.
+usePageJsonLd(`experience-${slug.value}-jsonld`, () => {
+  const url = pageUrl.value
   const company = data.value?.item.company
-  return {
-    '@context': 'https://schema.org',
-    '@graph': [
-      {
-        '@type': 'WebPage',
-        '@id': `${url}#webpage`,
-        'url': url,
-        'name': data.value?.detail.title,
-        'description': data.value?.detail.description,
-        'inLanguage': locale.value,
-        'primaryImageOfPage': {
-          '@type': 'ImageObject',
-          'url': resolveOgImage(siteUrl, ogImagePath.value),
-          'width': OG_IMAGE_WIDTH,
-          'height': OG_IMAGE_HEIGHT
-        },
-        'isPartOf': { '@id': `${localeHome}/#website` },
-        // Ties the page to the Person entity declared in app.vue; the role itself is the main entity.
-        'about': { '@id': `${siteUrl}/#person` },
-        'mainEntity': { '@id': `${url}#role` },
-        'author': { '@id': `${siteUrl}/#person` }
-      },
-      {
-        '@type': 'Role',
-        '@id': `${url}#role`,
-        // `position` keeps a trailing "at/na/en" for llms.txt; the role name must not.
-        'roleName': data.value?.item.position.replace(/\s+(at|na|en)$/i, ''),
-        // The content only has a display string for the period, so no ISO start/end dates are invented here.
-        'description': data.value?.item.summary,
-        'inLanguage': locale.value,
-        'memberOf': { '@type': 'Organization', 'name': company?.name, 'url': company?.url }
-      },
-      {
-        '@type': 'BreadcrumbList',
-        // Search engines ignore URL fragments (`/#experience`), so the schema lists Home → this page only; the last
-        // name matches the visible crumb (the company).
-        'itemListElement': [
-          { '@type': 'ListItem', 'position': 1, 'name': t('experience.breadcrumbHome'), 'item': localeHome },
-          { '@type': 'ListItem', 'position': 2, 'name': company?.name ?? data.value?.detail.title, 'item': url }
-        ]
-      }
-    ]
-  }
-})
-
-useHead(() => ({
-  script: [
+  return [
     {
-      key: `experience-${slug.value}-jsonld`,
-      type: 'application/ld+json',
-      innerHTML: serializeJsonLd(jsonLd.value)
-    }
+      ...webPageNode({
+        type: 'WebPage',
+        url,
+        name: data.value?.detail.title ?? '',
+        description: data.value?.detail.description,
+        inLanguage: locale.value,
+        siteUrl,
+        localeHomeUrl: localeHomeUrl.value,
+        // The role is the main entity; the Person is linked via `about`/`author` below.
+        mainEntityId: `${url}#role`,
+        image: { url: resolveOgImage(siteUrl, ogImagePath.value), width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT }
+      }),
+      author: { '@id': personId(siteUrl) }
+    },
+    {
+      '@type': 'Role',
+      '@id': `${url}#role`,
+      // `position` keeps a trailing "at/na/en" for llms.txt; the role name must not.
+      'roleName': data.value?.item.position.replace(/\s+(at|na|en)$/i, ''),
+      // The content only has a display string for the period, so no ISO start/end dates are invented here.
+      'description': data.value?.item.summary,
+      'inLanguage': locale.value,
+      'memberOf': { '@type': 'Organization', 'name': company?.name, 'url': company?.url }
+    },
+    // Same trail as the visible crumbs: Home → Experience index (a real page, not a `/#experience` fragment) → this case.
+    breadcrumbNode([
+      { name: t('experience.breadcrumbHome'), url: localeHomeUrl.value },
+      { name: t('experience.breadcrumbExperience'), url: `${siteUrl}${localePath('/experience')}` },
+      { name: company?.name ?? data.value?.detail.title ?? '', url }
+    ])
   ]
-}))
+})
 
 onMounted(() => track('open_experience_details', { experience: slug.value, surface: 'page' }))
 </script>

@@ -1,5 +1,5 @@
 // https://nuxt.com/docs/api/configuration/nuxt-config
-import { readdirSync } from 'node:fs'
+import { existsSync, readdirSync } from 'node:fs'
 import { fileURLToPath } from 'node:url'
 
 // Single normalized site URL used by SEO modules (sitemap/robots), i18n `baseUrl`,
@@ -108,6 +108,8 @@ export default defineNuxtConfig({
     public: {
       siteUrl,
       gaMeasurementId: '',
+      // The /resume page links the PDF only when the owner has added it to public/ (see docs/seo.md).
+      resumePdf: existsSync(fileURLToPath(new URL('./public/resume/gabriel-faria-resume.pdf', import.meta.url))),
       web3formsAccessKey: process.env.NUXT_PUBLIC_WEB3FORMS_ACCESS_KEY ?? ''
     },
     // Overridable with NUXT_ARANDU_FEED_URL. `{lang}` is replaced per locale (see server/utils/arandu.ts).

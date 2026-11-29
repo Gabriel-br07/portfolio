@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { currentEmployer, PERSON_NAME, PROFILE_LINKS, SAME_AS } from '../shared/utils/profile'
+import { currentEmployer, PERSON_NAME, PROFILE_LINKS, PROFILE_UPDATED_AT, SAME_AS } from '../shared/utils/profile'
 
 describe('profile constants', () => {
   it('exposes the public name', () => {
@@ -43,6 +43,14 @@ describe('currentEmployer', () => {
   it('returns null when no period is open', () => {
     expect(currentEmployer([past])).toBeNull()
     expect(currentEmployer([])).toBeNull()
+  })
+})
+
+describe('PROFILE_UPDATED_AT', () => {
+  it('is a valid ISO date (YYYY-MM-DD)', () => {
+    expect(PROFILE_UPDATED_AT).toMatch(/^\d{4}-\d{2}-\d{2}$/)
+    expect(Number.isNaN(Date.parse(`${PROFILE_UPDATED_AT}T00:00:00Z`))).toBe(false)
+    expect(new Date(`${PROFILE_UPDATED_AT}T00:00:00Z`).toISOString().slice(0, 10)).toBe(PROFILE_UPDATED_AT)
   })
 })
 

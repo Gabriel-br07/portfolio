@@ -16,7 +16,9 @@
     "mascotsPause": "Pause mascot animations",
     "mascotsResume": "Resume mascot animations",
     "bookCall": "Book a call",
-    "linkedin": "LinkedIn"
+    "linkedin": "LinkedIn",
+    "resume": "Resume",
+    "aiInfo": "Profile facts"
   },
   "consent": {
     "title": "Cookies",
@@ -148,6 +150,51 @@
     "company": "Company",
     "period": "Period",
     "stack": "Stack"
+  },
+  "experienceIndex": {
+    "title": "Experience",
+    "description": "Work experience of Gabriel Faria: each role with its highlights, technology stack and a case-study page.",
+    "intro": "The roles I have held, what I worked on in each one and the technologies I used. Each role has its own case study.",
+    "readCase": "Read the case study"
+  },
+  "resume": {
+    "title": "Resume",
+    "description": "Resume of Gabriel Faria, backend software engineer: summary, experience, projects, skills and contact links.",
+    "summary": "Summary",
+    "experience": "Experience",
+    "projects": "Projects",
+    "projectDetails": "Project details",
+    "skills": "Skills",
+    "links": "Links",
+    "downloadPdf": "Download PDF",
+    "github": "GitHub",
+    "arandu": "Arandu"
+  },
+  "aiInfo": {
+    "title": "Professional profile (for people and AI assistants)",
+    "description": "Factual professional profile of Gabriel Faria: identity, focus areas, experience, projects, writing, official profiles and contact.",
+    "identity": "Identity",
+    "headline": "Headline",
+    "website": "Website",
+    "focus": "Focus areas",
+    "experience": "Experience",
+    "projects": "Projects",
+    "projectPage": "Project page",
+    "caseStudy": "Case study",
+    "externalLink": "External link",
+    "writing": "Writing",
+    "writingText": "Articles published on Arandu, listed on the blog page of this site.",
+    "blog": "Blog of this site",
+    "arandu": "Arandu author page",
+    "profiles": "Official profiles",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "contact": "Contact",
+    "bookCall": "Book a call",
+    "contactForm": "Contact form on this site",
+    "sources": "Sources",
+    "sourcesText": "Experience and project facts on this page come from the case-study pages linked above; profiles and links are the official ones listed here.",
+    "lastUpdated": "Last updated"
   },
   "locale": {
     "ariaSwitch": "Change language",

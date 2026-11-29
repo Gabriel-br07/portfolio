@@ -134,8 +134,9 @@ describe('isEnglishStem', () => {
 })
 
 describe('case-study links', () => {
-  it('links each project with a slug to its case study', () => {
+  it('links each project with a slug to its case study and lists the profile pages', () => {
     const text = buildLlmsTxt({ ...base, projects: [{ slug: 'rag', title: 'RAG', description: 'Does things.', url: 'https://p.test', tags: [] }] })
     expect(text).toContain('([case study](https://example.test/projects/rag))')
+    for (const path of ['/ai-info', '/experience', '/resume']) expect(text).toContain(`https://example.test${path}`)
   })
 })

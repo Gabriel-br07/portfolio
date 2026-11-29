@@ -16,7 +16,9 @@
     "mascotsPause": "Pausar animaciones de las mascotas",
     "mascotsResume": "Reanudar animaciones de las mascotas",
     "bookCall": "Agendar una llamada",
-    "linkedin": "LinkedIn"
+    "linkedin": "LinkedIn",
+    "resume": "Currículum",
+    "aiInfo": "Perfil resumido"
   },
   "consent": {
     "title": "Cookies",
@@ -148,6 +150,51 @@
     "company": "Empresa",
     "period": "Período",
     "stack": "Stack"
+  },
+  "experienceIndex": {
+    "title": "Experiencia",
+    "description": "Experiencia profesional de Gabriel Faria: cada puesto con sus logros, stack tecnológico y una página de caso de estudio.",
+    "intro": "Los puestos que he ocupado, en qué trabajé en cada uno y las tecnologías que usé. Cada puesto tiene su propio caso de estudio.",
+    "readCase": "Leer el caso de estudio"
+  },
+  "resume": {
+    "title": "Currículum",
+    "description": "Currículum de Gabriel Faria, ingeniero de software backend: resumen, experiencia, proyectos, habilidades y contactos.",
+    "summary": "Resumen",
+    "experience": "Experiencia",
+    "projects": "Proyectos",
+    "projectDetails": "Detalles del proyecto",
+    "skills": "Habilidades",
+    "links": "Enlaces",
+    "downloadPdf": "Descargar PDF",
+    "github": "GitHub",
+    "arandu": "Arandu"
+  },
+  "aiInfo": {
+    "title": "Perfil profesional (para personas y asistentes de IA)",
+    "description": "Perfil profesional factual de Gabriel Faria: identidad, áreas de enfoque, experiencia, proyectos, escritura, perfiles oficiales y contacto.",
+    "identity": "Identidad",
+    "headline": "Titular profesional",
+    "website": "Sitio web",
+    "focus": "Áreas de enfoque",
+    "experience": "Experiencia",
+    "projects": "Proyectos",
+    "projectPage": "Página del proyecto",
+    "caseStudy": "Caso de estudio",
+    "externalLink": "Enlace externo",
+    "writing": "Escritura",
+    "writingText": "Artículos publicados en Arandu, listados en la página del blog de este sitio.",
+    "blog": "Blog de este sitio",
+    "arandu": "Página de autor en Arandu",
+    "profiles": "Perfiles oficiales",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "contact": "Contacto",
+    "bookCall": "Agendar una llamada",
+    "contactForm": "Formulario de contacto en este sitio",
+    "sources": "Fuentes",
+    "sourcesText": "Los datos de experiencia y proyectos de esta página provienen de las páginas de caso de estudio enlazadas arriba; los perfiles y enlaces son los oficiales listados aquí.",
+    "lastUpdated": "Última actualización"
   },
   "locale": {
     "ariaSwitch": "Cambiar idioma",
