@@ -1,6 +1,6 @@
 seo:
-  title: "Fullstack & Back-End Developer"
-  description: "Welcome to the portfolio of Gabriel Faria, a developer who builds reliable, maintainable, and impactful digital solutions. My work focuses on clarity, collaborative problem-solving, and well-structured software."
+  title: "Backend Software Engineer"
+  description: "Portfolio of Gabriel Faria: Python and TypeScript backend work on banking integrations with idempotency, multi-tenant PostgreSQL, data pipelines and RAG."
 
 title: "Hello, I'm Gabriel Faria"
 description: "I’m a developer dedicated to building meaningful digital experiences that balance reliability and usability. I enjoy solving problems with thoughtful design and clean code."
@@ -12,9 +12,6 @@ hero:
       color: "neutral"
     - label: "Explore GitHub"
       to: "https://github.com/Gabriel-br07"
-      color: "neutral"
-    - label: "Send Email"
-      to: "mailto:bielfaria2003@gmail.com"
       color: "neutral"
 
 about:

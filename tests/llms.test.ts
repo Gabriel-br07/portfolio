@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { buildLlmsFullTxt, buildLlmsTxt, isEnglishStem, pickCases } from '../server/utils/llms'
+import { PROFILE_LINKS } from '../shared/utils/profile'
 
 const base = {
   siteUrl: 'https://example.test',
@@ -34,6 +35,12 @@ describe('buildLlmsTxt', () => {
     const text = buildLlmsTxt({ ...base, projects: [] })
     expect(text).toContain('- Software Developer at [Acme](https://acme.test), Jul 2026 − Present')
     expect(text).toContain('## Contact\n\n- [Book a call](https://cal.test/me)\n- [LinkedIn](https://linkedin.test/in/me)')
+  })
+
+  it('lists the Arandu profile and keeps the old fullstack title out of the header', () => {
+    const text = buildLlmsTxt({ ...base, projects: [] })
+    expect(text).toContain(PROFILE_LINKS.arandu)
+    expect(text).not.toContain('Fullstack')
   })
 })
 

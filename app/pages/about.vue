@@ -24,6 +24,22 @@ if (!page.value) {
 const { global } = useAppConfig()
 
 usePageSeo(() => page.value)
+
+const { siteUrl, pageUrl, localeHomeUrl } = useJsonLdUrls()
+usePageJsonLd('about-jsonld', () => {
+  const doc = page.value
+  if (!doc) return []
+  // ProfilePage: mainEntity defaults to the Person (#person) in webPageNode.
+  return [webPageNode({
+    type: 'ProfilePage',
+    url: pageUrl.value,
+    name: doc.title,
+    description: doc.description,
+    inLanguage: locale.value,
+    siteUrl,
+    localeHomeUrl: localeHomeUrl.value
+  })]
+})
 </script>
 
 <template>

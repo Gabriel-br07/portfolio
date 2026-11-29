@@ -1,3 +1,5 @@
+// The link URLs below mirror PROFILE_LINKS in shared/utils/profile.ts (app config is inlined into the server
+// bundle, where imports from shared/ do not resolve); tests/profile.test.ts keeps them in sync.
 export default defineAppConfig({
   global: {
     picture: {
@@ -10,8 +12,11 @@ export default defineAppConfig({
     meetingLink: 'https://cal.com/gabriel-faria07',
     // Topics exposed as `knowsAbout` in the Person JSON-LD (technologies used in the projects).
     knowsAbout: [
-      'Back-end development',
-      'Full-stack development',
+      'Backend development',
+      'TypeScript',
+      'Node.js',
+      'Go',
+      'Google Cloud Platform',
       'Rust',
       'Axum',
       'Python',
@@ -54,7 +59,7 @@ export default defineAppConfig({
       },
       {
         'icon': 'i-lucide-mail',
-        'to': 'mailto:bielfaria2003@gmail.com',
+        'to': '#contact',
         'aria-label': 'Email Gabriel Faria'
       }
     ]

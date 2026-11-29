@@ -2,12 +2,23 @@
 import BookCard from '~/components/books/BookCard.vue'
 import { recommendedBooks } from '~/data/recommended-books'
 
-const { t } = useI18n()
+const { t, locale } = useI18n()
 
 usePageSeo(() => ({
   title: t('livros.seoTitle'),
   description: t('livros.seoDescription')
 }))
+
+const { siteUrl, pageUrl, localeHomeUrl } = useJsonLdUrls()
+usePageJsonLd('books-jsonld', () => [webPageNode({
+  type: 'WebPage',
+  url: pageUrl.value,
+  name: t('livros.seoTitle'),
+  description: t('livros.seoDescription'),
+  inLanguage: locale.value,
+  siteUrl,
+  localeHomeUrl: localeHomeUrl.value
+})])
 </script>
 
 <template>

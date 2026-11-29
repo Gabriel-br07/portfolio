@@ -41,7 +41,7 @@
     "sectionTitle": "Últimos artículos",
     "sectionDescription": "Ideas sobre desarrollo, colaboración y aprendizaje práctico.",
     "seoTitle": "Blog",
-    "seoDescription": "Artículos sobre ingeniería de software, cloud y Vue, publicados en Arandu.",
+    "seoDescription": "Artículos de Gabriel Faria sobre ingeniería de software, cloud y Vue, publicados en Arandu.",
     "loading": "Cargando artículos…",
     "error": "No se pudieron cargar los artículos ahora. Inténtalo de nuevo en unos instantes.",
     "retry": "Reintentar",
@@ -92,8 +92,8 @@
   "seo": {
     "siteTitle": "Portafolio Gabriel Faria",
     "titleWithPage": "{title} — Portafolio Gabriel Faria",
-    "jobTitle": "Desarrollador Fullstack y Back-End",
-    "personDescription": "Desarrollador que construye soluciones digitales fiables, mantenibles y con impacto, con foco en la claridad, el trabajo colaborativo y el software bien estructurado.",
+    "jobTitle": "Ingeniero de Software Backend",
+    "personDescription": "Ingeniero de software backend con Python y TypeScript, trabajando en integraciones bancarias, sistemas multi-tenant, pipelines de datos y RAG.",
     "ogImageAlt": "Gabriel Faria, {jobTitle}"
   },
   "home": {

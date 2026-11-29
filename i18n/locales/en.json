@@ -41,7 +41,7 @@
     "sectionTitle": "Latest articles",
     "sectionDescription": "Thoughts and insights on development, collaboration, and practical learning.",
     "seoTitle": "Blog",
-    "seoDescription": "Articles on software engineering, cloud and Vue, published on Arandu.",
+    "seoDescription": "Articles by Gabriel Faria on software engineering, cloud and Vue, published on Arandu.",
     "loading": "Loading articles…",
     "error": "Couldn't load the articles right now. Please try again in a moment.",
     "retry": "Try again",
@@ -92,8 +92,8 @@
   "seo": {
     "siteTitle": "Gabriel Faria Portfolio",
     "titleWithPage": "{title} — Gabriel Faria Portfolio",
-    "jobTitle": "Fullstack & Back-End Developer",
-    "personDescription": "Developer who builds reliable, maintainable, and impactful digital solutions, focused on clarity, collaborative problem-solving, and well-structured software.",
+    "jobTitle": "Backend Software Engineer",
+    "personDescription": "Backend software engineer working with Python and TypeScript on banking integrations, multi-tenant systems, data pipelines and RAG.",
     "ogImageAlt": "Gabriel Faria, {jobTitle}"
   },
   "home": {

@@ -1,21 +1,29 @@
 title: Sobre mim
-description: Conheça mais sobre minha trajetória como desenvolvedor fullstack, minha forma de resolver problemas e gerar valor, e minha motivação para construir e aprender.
+description: "Trajetória de Gabriel Faria, engenheiro backend: serviços em Python e TypeScript, integrações bancárias, isolamento multi-tenant e pipelines de dados."
 content: |
-  Olá, sou desenvolvedor fullstack focado em produtos web modernos — interfaces e sistemas que resolvem problemas reais e geram valor mensurável para usuários e equipes.
+  Olá, sou engenheiro de software backend focado em serviços confiáveis que resolvem problemas reais e geram valor mensurável para usuários e equipes.
 
-  Gosto de atuar em toda a stack, desde experiências claras e intuitivas até serviços de back-end e integrações confiáveis. Minha abordagem é pragmática: entender o problema em profundidade, alinhar resultados e entregar soluções sustentáveis que acompanhem o produto.
+  ## No que trabalho
+
+  - Integrações bancárias com execução idempotente e outbox transacional na [Oby Capital](/pt/experience/oby)
+  - Isolamento de dados multi-tenant no PostgreSQL com Row Level Security, na [Oby Capital](/pt/experience/oby)
+  - Pipeline de ETL para dados de mercado da B3 com Prefect, em [projetos](/pt/projects)
+  - Sistema RAG para pesquisa em direito penal brasileiro, projeto de TCC em equipe, em [projetos](/pt/projects)
+  - Trabalho de autenticação na [DW Corp](/pt/experience/dwcorp) e no Curupira, provedor de identidade OAuth2/OIDC (projeto em equipe)
+
+  Foco no back-end: serviços, integrações e pipelines de dados, principalmente em Python e TypeScript. Minha abordagem é pragmática: entender o problema em profundidade, alinhar resultados e entregar soluções sustentáveis que acompanhem o produto.
 
   Minha filosofia está na resolução de problemas e na entrega de valor. Começo esclarecendo as necessidades do usuário e o contexto do negócio, depois itero com feedback rápido. Prezo por arquitetura limpa, desempenho e experiência do desenvolvedor, porque bons produtos não são só usáveis, mas também fáceis de evoluir.
 
-  ### O que me move
+  ## O que me move
 
   Sou motivado pela criação e pela busca constante de aprendizado. Gosto de levar ideias do “conceito” ao “produto funcionando”, validar hipóteses cedo e melhorar com uso e feedback reais. Me energizo especialmente em projetos onde posso combinar disciplina de engenharia com visão de produto para tornar a experiência mais simples, rápida e confiável.
 
-  ### Como trabalho
+  ## Como trabalho
 
   Valorizo clareza e colaboração. Comunico o andamento, documento decisões quando importa e construo de forma que a próxima mudança seja mais fácil, não mais difícil. Sozinho ou em equipe, busco reduzir ambiguidade, assumir responsabilidade e entregar com consistência.
 
-  ### Além da tela
+  ## Além da tela
 
   Quando não estou construindo produtos, exploro novas tecnologias, experimento projetos paralelos e estudo design e engenharia para aprimorar meu ofício. Aprendo com sistemas reais o que funcionou, o que não funcionou e por quê.
 

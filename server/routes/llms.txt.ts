@@ -1,5 +1,6 @@
 import { queryCollection } from '@nuxt/content/server'
 import type { LlmsProject } from '../utils/llms'
+import { PROFILE_LINKS } from '../../shared/utils/profile'
 
 interface ProjectEntry extends LlmsProject {
   stem?: string
@@ -28,8 +29,8 @@ export default defineEventHandler(async (event) => {
     siteUrl,
     projects,
     experience: home?.experience?.items ?? [],
-    meetingUrl: 'https://cal.com/gabriel-faria07',
-    linkedinUrl: 'https://www.linkedin.com/in/faria0703',
-    githubUrl: 'https://github.com/Gabriel-br07'
+    meetingUrl: PROFILE_LINKS.meeting,
+    linkedinUrl: PROFILE_LINKS.linkedin,
+    githubUrl: PROFILE_LINKS.github
   })
 })

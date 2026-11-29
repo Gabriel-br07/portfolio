@@ -1,3 +1,6 @@
+import en from '../../i18n/locales/en.json'
+import { PERSON_NAME, PROFILE_LINKS } from '../../shared/utils/profile'
+
 export interface LlmsProject {
   title: string
   description: string
@@ -72,9 +75,9 @@ export interface LlmsInput {
 }
 
 const HEADER = [
-  '# Gabriel Faria',
+  `# ${PERSON_NAME}`,
   '',
-  '> Fullstack & Back-End Developer. Builds reliable, maintainable, and impactful digital solutions, focused on clarity, collaborative problem-solving, and well-structured software.',
+  `> ${en.seo.personDescription}`,
   '',
   'Available in English (default), Portuguese (/pt) and Spanish (/es).',
   ''
@@ -125,6 +128,7 @@ export function buildLlmsTxt(input: LlmsInput): string {
     '',
     `- [LinkedIn](${input.linkedinUrl})`,
     `- [GitHub](${input.githubUrl})`,
+    `- [Arandu (articles)](${PROFILE_LINKS.arandu})`,
     ''
   ].join('\n')
 }
