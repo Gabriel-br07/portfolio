@@ -32,12 +32,14 @@ Rode de novo quando mudar o nome, o cargo, uma cor, um logo ou o título de um c
 
 ## Rotas e idiomas
 
-Idiomas: `en` (padrão, sem prefixo), `pt`, `es`. Páginas indexáveis: `/`, `/about`, `/projects`, `/books`, `/blog` e `/experience/<slug>` (oby, dwcorp, serpro) em cada idioma (24 URLs, ex.: `/`, `/pt/books`, `/es/experience/oby`).
-Fora do sitemap: `/speaking` (noindex), `/livros*` (redirecionam 308 para `/books`) e páginas de erro (noindex, sem canonical).
+Idiomas: `en` (padrão, sem prefixo), `pt`, `es`. Páginas indexáveis em cada idioma: `/`, `/about`, `/experience`, `/experience/<slug>` (3: oby, dwcorp, serpro), `/projects`, `/projects/<slug>` (4: curupira, etl-b3, labtech, rag), `/books`, `/blog`, `/resume` e `/ai-info`: 15 × 3 = 45 URLs (ex.: `/`, `/pt/books`, `/es/experience/oby`).
+O PDF do currículo é opcional: coloque `public/resume/gabriel-faria-resume.pdf` e rode o build de novo para o link aparecer em `/resume`.
+Fora do sitemap: `/speaking*` (redirecionam 308 para `/about`), `/livros*` (redirecionam 308 para `/books`) e páginas de erro (noindex, sem canonical).
+Não há redirecionamento automático pelo idioma do navegador (`detectBrowserLanguage: false`): o redirect no cliente, durante a hidratação do `/` prerenderizado, renderizava a página 404 com `noindex`; o visitante troca de idioma pelo seletor.
 
 ## Como novas páginas entram
 
-Qualquer arquivo novo em `app/pages/` que seja prerenderizado ou alcançável por link (`crawlLinks`) entra no sitemap nos três idiomas. Para tirar uma página: `useRobotsRule('noindex, nofollow')` na página **e** `sitemap.exclude`. A única rota dinâmica é `/experience/[slug]`. Os slugs são os nomes dos arquivos em `content/experience/` e o `nuxt.config.ts` os lê para listar as rotas em `nitro.prerender.routes` nos três idiomas (não dependemos só do `crawlLinks`); para publicar uma vaga nova crie o YAML nos três idiomas (`content/experience/`, `content/pt/experience/`, `content/es/experience/`) e o sitemap, o hreflang e o `/llms.txt` passam a incluí-la. Vaga em apenas um idioma quebra o hreflang recíproco e o teste de SEO. Os artigos do blog são links externos para o Arandu e não pertencem a este sitemap.
+Qualquer arquivo novo em `app/pages/` que seja prerenderizado ou alcançável por link (`crawlLinks`) entra no sitemap nos três idiomas. Para tirar uma página: `useRobotsRule('noindex, nofollow')` na página **e** `sitemap.exclude`. As rotas dinâmicas são `/experience/[slug]` e `/projects/[slug]`. Os slugs são os nomes dos arquivos YAML em `content/experience/` e `content/projects/` (em projetos, em minúsculas). O `nuxt.config.ts` lê esses arquivos para listar as rotas em `nitro.prerender.routes` nos três idiomas (não dependemos só do `crawlLinks`); cada slug precisa existir nos três idiomas. Para publicar uma vaga nova crie o YAML nos três idiomas (`content/experience/`, `content/pt/experience/`, `content/es/experience/`) e o sitemap, o hreflang e o `/llms.txt` passam a incluí-la. Vaga em apenas um idioma quebra o hreflang recíproco e o teste de SEO. Os artigos do blog são links externos para o Arandu e não pertencem a este sitemap.
 
 ## Traduções ausentes
 
@@ -63,13 +65,19 @@ curl -s localhost:3000/pt/books | grep -E 'canonical|alternate|og:'
 
 `tests/seo.test.ts` pula sozinho se não houver build. Em produção, repita os `curl` contra o domínio e valide o JSON-LD no Rich Results Test (`https://search.google.com/test/rich-results`).
 
+O cache do feed do Arandu (`server/api/articles.get.ts`) usa como `integrity` os parâmetros de UTM, então mudar a UTM invalida o cache; se um build ainda mostrar links antigos, apague `node_modules/.cache/nuxt/.nuxt/cache/nitro`.
+
 ## Google Search Console
 
 1. **Propriedade:** adicione `gabrielfaria.dev.br` (propriedade de domínio, via registro DNS TXT) ou o prefixo `https://gabrielfaria.dev.br/`. A meta `google-site-verification` já está em `app/app.vue` e cobre a propriedade de prefixo de URL.
 2. Abra **Sitemaps** no menu lateral.
 3. Em "Adicionar um novo sitemap", informe `sitemap_index.xml` e envie.
-4. Confira a linha do sitemap: status "Sucesso", data da última leitura e número de páginas descobertas (esperado: 24). Erros aparecem ao clicar nela.
+4. Confira a linha do sitemap: status "Sucesso", data da última leitura e número de páginas descobertas (esperado: 45). Erros aparecem ao clicar nela.
 5. Em **Inspeção de URL**, inspecione `/`, `/pt` e `/es` (e uma página interna por idioma). Verifique "Canonical declarado pelo usuário" = "Canonical selecionado pelo Google" e, se necessário, **Solicitar indexação**.
 6. Em **Indexação > Páginas**, veja quantas URLs estão indexadas e a lista de motivos para as não indexadas.
-7. Investigue cada motivo: "Rastreada, mas não indexada no momento" e "Descoberta, mas não indexada" indicam fila ou baixa prioridade, não erro; "Página alternativa com tag canônica adequada" e "Redirecionamento" são esperados para `/livros`; "Excluída pela tag noindex" é esperado só para `/speaking`.
+7. Investigue cada motivo: "Rastreada, mas não indexada no momento" e "Descoberta, mas não indexada" indicam fila ou baixa prioridade, não erro; "Página alternativa com tag canônica adequada" e "Redirecionamento" são esperados para `/livros` e `/speaking`.
 8. Após cada deploy, acompanhe o relatório por alguns dias. Enviar o sitemap ajuda na descoberta, mas **não garante** que todas as páginas serão indexadas, nem quando.
+
+## Auditoria SEO/GEO/AEO (2026-11-27)
+
+Diagnóstico, findings, backlog e DAG em `docs/discovery/seo-geo-aeo/` (comece por `plan.md`).

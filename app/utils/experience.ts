@@ -16,8 +16,7 @@ export function adjacentExperiences<T extends WithSlug>(
 
 /**
  * Content stem of a case study: `experience/oby` (default locale), `pt/experience/oby`, `es/experience/oby`.
- * Built from the locale code because `localePath('/experience')` cannot resolve the prefix: only the
- * dynamic route `/experience/:slug` exists, not `/experience` itself.
+ * Built from the locale code (not `localePath`) so it stays a pure function with no router/i18n dependency.
  */
 export function experienceStem(locale: string, defaultLocale: string, slug: string): string {
   return `${locale === defaultLocale ? '' : `${locale}/`}experience/${slug}`

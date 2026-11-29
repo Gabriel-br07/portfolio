@@ -171,6 +171,8 @@
     "arandu": "Arandu"
   },
   "aiInfo": {
+    "experienceItem": "{position} {company}, {date}.",
+    "projectItem": "{title}.",
     "title": "Perfil profissional (para pessoas e assistentes de IA)",
     "description": "Perfil profissional factual de Gabriel Faria: identidade, áreas de foco, experiência, projetos, escrita, perfis oficiais e contato.",
     "identity": "Identidade",
