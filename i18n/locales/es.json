@@ -66,19 +66,24 @@
     "currentlyReading": "Leyendo ahora",
     "books": {
       "agile-cdc": {
-        "whyRead": "Un gran libro si tienes poca experiencia trabajando en equipo o quieres mejorar en eso.\n\nMuestra la mentalidad que necesitan los equipos de desarrollo, insistiendo en que el foco no está en el individuo sino en la colaboración y el valor entregado. En Agile, los equipos trabajan juntos y priorizan entregas frecuentes con foco en el negocio.\n\nLo recomiendo si quieres evolucionar en cómo trabajas con otros y entender que ser bueno por tu cuenta no basta: el equipo tiene que funcionar bien en conjunto."
+        "whyRead": "Un gran libro si tienes poca experiencia trabajando en equipo o quieres mejorar en eso.\n\nMuestra la mentalidad que necesitan los equipos de desarrollo, insistiendo en que el foco no está en el individuo sino en la colaboración y el valor entregado. En Agile, los equipos trabajan juntos y priorizan entregas frecuentes con foco en el negocio.\n\nLo recomiendo si quieres evolucionar en cómo trabajas con otros y entender que ser bueno por tu cuenta no basta: el equipo tiene que funcionar bien en conjunto.",
+        "coverAlt": "Portada del libro Agile: hilos de colores trenzados, título destacado y sello Casa do Código"
       },
       "software-craftsman": {
-        "whyRead": "Más que buenas prácticas, este libro explica qué significa ser un profesional del software.\n\nAborda ideas como TDD y XP, pero lo que destaca es la experiencia real del autor y el énfasis en la comunidad: compartir conocimiento, ayudar a otros y crecer juntos.\n\nLo recomiendo si quieres crecer no solo a nivel técnico, sino también como profesional dentro del ecosistema de desarrollo."
+        "whyRead": "Más que buenas prácticas, este libro explica qué significa ser un profesional del software.\n\nAborda ideas como TDD y XP, pero lo que destaca es la experiencia real del autor y el énfasis en la comunidad: compartir conocimiento, ayudar a otros y crecer juntos.\n\nLo recomiendo si quieres crecer no solo a nivel técnico, sino también como profesional dentro del ecosistema de desarrollo.",
+        "coverAlt": "Portada de The Software Craftsman: manos de artesano tallando madera, serie Robert C. Martin"
       },
       "clean-architecture-pt": {
-        "whyRead": "Recomiendo mucho el libro Arquitectura Limpia, porque aborda el desarrollo de software de una forma más amplia, sin quedarse atado a lenguajes o frameworks específicos. Habla mucho de cómo organizar un software, dividir módulos y componentes, definir responsabilidades y entender el papel de cada parte del sistema, además de presentar principios y buenas prácticas de desarrollo. El autor también cuenta un poco la historia detrás de estos principios: muchas de estas prácticas surgieron porque los desarrolladores enfrentaron problemas reales durante décadas.\n\nCreo que, según tu nivel de experiencia, no vas a poder asociar todos los conceptos con la práctica de primeras. Algunas cosas tendrán sentido de inmediato, otras se aclararán a medida que ganes experiencia, y eso forma parte del proceso. Para mí, el mayor valor del libro es que cambia la forma en que piensas sobre el software, sobre todo a la hora de repartir responsabilidades, organizar componentes y tomar decisiones de arquitectura.\n\nSolo creo que es importante no tratar todo como una regla absoluta. No toda aplicación necesita muchas capas o abstracciones. Lo interesante es entender los principios y saber cuándo tiene sentido aplicarlos."
+        "whyRead": "Recomiendo mucho el libro Arquitectura Limpia, porque aborda el desarrollo de software de una forma más amplia, sin quedarse atado a lenguajes o frameworks específicos. Habla mucho de cómo organizar un software, dividir módulos y componentes, definir responsabilidades y entender el papel de cada parte del sistema, además de presentar principios y buenas prácticas de desarrollo. El autor también cuenta un poco la historia detrás de estos principios: muchas de estas prácticas surgieron porque los desarrolladores enfrentaron problemas reales durante décadas.\n\nCreo que, según tu nivel de experiencia, no vas a poder asociar todos los conceptos con la práctica de primeras. Algunas cosas tendrán sentido de inmediato, otras se aclararán a medida que ganes experiencia, y eso forma parte del proceso. Para mí, el mayor valor del libro es que cambia la forma en que piensas sobre el software, sobre todo a la hora de repartir responsabilidades, organizar componentes y tomar decisiones de arquitectura.\n\nSolo creo que es importante no tratar todo como una regla absoluta. No toda aplicación necesita muchas capas o abstracciones. Lo interesante es entender los principios y saber cuándo tiene sentido aplicarlos.",
+        "coverAlt": "Portada de Arquitetura Limpa: galaxia espiral en tonos azules y blancos en el espacio"
       },
       "refactoring": {
-        "whyRead": "Lo estoy leyendo ahora. La recomendación completa llegará cuando termine."
+        "whyRead": "Lo estoy leyendo ahora. La recomendación completa llegará cuando termine.",
+        "coverAlt": "Portada de Refatoração de Martin Fowler"
       },
       "python-classic-cs-problems": {
-        "whyRead": "Es la próxima de mi lista de lectura. La recomendación completa llegará después de leerlo."
+        "whyRead": "Es la próxima de mi lista de lectura. La recomendación completa llegará después de leerlo.",
+        "coverAlt": "Portada de Problemas Clássicos de Ciência da Computação com Python"
       }
     },
     "read": "Leído",
@@ -149,6 +154,17 @@
     "nameLabel": "Nombre",
     "emailLabel": "Correo electrónico",
     "messageLabel": "Mensaje",
+    "sourceLabel": "¿Cómo me encontraste?",
+    "sourcePlaceholder": "Selecciona una opción (opcional)",
+    "sources": {
+      "google": "Google",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "chatgpt": "ChatGPT",
+      "claude": "Claude",
+      "perplexity": "Perplexity",
+      "other": "Otra"
+    },
     "submit": "Enviar mensaje",
     "errorTitle": "Algo salió mal",
     "errorDescription": "No se pudo enviar tu mensaje. Inténtalo de nuevo en un momento.",

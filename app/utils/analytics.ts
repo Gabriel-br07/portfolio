@@ -25,6 +25,7 @@ export interface AnalyticsEvents {
   change_language: { language_from: string, language_to: string, placement: 'header' | 'footer' }
   toggle_theme: { theme: 'light' | 'dark' }
   toggle_mascots: { active: boolean }
+  click_article: { article: string, placement: 'featured' | 'grid' | 'preview' }
 }
 
 const GA_PARAM_VALUE_MAX = 100
@@ -46,6 +47,16 @@ export function classifyContactLink(url: unknown, meetingUrl?: string): ContactM
   if (isHost('linkedin.com')) return 'linkedin'
   if (isHost('github.com')) return 'github'
   return null
+}
+
+/** Last non-empty path segment of an article URL (query and hash ignored), or '' when the URL is invalid. */
+export function articleSlugFromUrl(url: string): string {
+  try {
+    const segments = new URL(url).pathname.split('/').filter(Boolean)
+    return segments.at(-1) ?? ''
+  } catch {
+    return ''
+  }
 }
 
 type ParamValue = string | number | boolean | null | undefined

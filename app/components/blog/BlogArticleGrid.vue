@@ -1,5 +1,5 @@
 <script setup lang="ts">
-const props = defineProps<{ articles: Article[] }>()
+const props = withDefaults(defineProps<{ articles: Article[], placement?: 'grid' | 'preview' }>(), { placement: 'grid' })
 
 const single = computed(() => props.articles.length === 1)
 </script>
@@ -17,6 +17,7 @@ const single = computed(() => props.articles.length === 1)
       <BlogArticleCard
         :article
         :horizontal="single"
+        :placement="placement"
       />
     </li>
   </ul>

@@ -174,11 +174,11 @@ export default defineNuxtConfig({
       { code: 'pt', language: 'pt', name: 'Português', file: 'pt.json' },
       { code: 'es', language: 'es', name: 'Español', file: 'es.json' }
     ],
-    detectBrowserLanguage: {
-      useCookie: true,
-      cookieKey: 'i18n_redirected',
-      redirectOn: 'root'
-    }
+    // No automatic redirect by browser language. On the prerendered site, the client-side
+    // redirect ran during hydration of `/` without the target locale's payload and rendered
+    // the 404 page (noindex). Google also recommends against language auto-redirects, so
+    // visitors switch language with the language switcher.
+    detectBrowserLanguage: false
   },
 
   // Icons never go through api.iconify.design: scanned icons are bundled in the client.

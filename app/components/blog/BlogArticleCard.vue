@@ -1,7 +1,8 @@
 <script setup lang="ts">
-const props = defineProps<{ article: Article, horizontal?: boolean }>()
+const props = withDefaults(defineProps<{ article: Article, horizontal?: boolean, placement?: 'grid' | 'preview' }>(), { placement: 'grid' })
 
 const { t, locale } = useI18n()
+const { track } = useAnalytics()
 
 // Fixed UTC time zone so server and client render the same date (no hydration mismatch).
 const formattedDate = computed(() => new Intl.DateTimeFormat(locale.value, {
@@ -11,6 +12,7 @@ const formattedDate = computed(() => new Intl.DateTimeFormat(locale.value, {
 
 const tags = computed(() => props.article.categories.slice(0, 3))
 const linkLabel = computed(() => `${props.article.title} ${t('blog.externalLink')}`)
+const articleSlug = computed(() => articleSlugFromUrl(props.article.url))
 </script>
 
 <template>
@@ -61,6 +63,7 @@ const linkLabel = computed(() => `${props.article.title} ${t('blog.externalLink'
           rel="noopener noreferrer"
           :aria-label="linkLabel"
           class="outline-none after:absolute after:inset-0 after:content-['']"
+          @click="track('click_article', { article: articleSlug, placement })"
         >{{ article.title }}</a>
       </h3>
       <p class="line-clamp-3 text-sm text-muted">

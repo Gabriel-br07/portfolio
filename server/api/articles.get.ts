@@ -1,13 +1,19 @@
+import { withShareUtm } from '../../shared/utils/article-utm'
+
 // Live feed, cached per locale for 1h (served stale for up to 24h while revalidating).
 // Errors are never cached, so a failing feed is retried on the next request.
 const getLiveArticles = defineCachedFunction(
   (locale: ArticleLocale, feedUrl: string) => fetchAranduArticles(locale, feedUrl),
   {
     name: 'articles',
+    // A custom integrity replaces Nitro's hash of the function body, so it carries both a manual version
+    // (bump it when the fetch/parse logic changes) and the UTM params, which live in another module.
+    integrity: `v1:${withShareUtm('https://cache.key/')}`,
     maxAge: 60 * 60,
     staleMaxAge: 60 * 60 * 24,
     swr: true,
-    getKey: (locale: ArticleLocale) => locale
+    // The feed URL is part of the key, so overriding NUXT_ARANDU_FEED_URL never serves the old feed.
+    getKey: (locale: ArticleLocale, feedUrl: string) => `${locale}:${feedUrl}`
   }
 )
 

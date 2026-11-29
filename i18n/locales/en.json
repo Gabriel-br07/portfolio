@@ -66,19 +66,24 @@
     "currentlyReading": "Currently reading",
     "books": {
       "agile-cdc": {
-        "whyRead": "A great read if you have little experience working in a team or want to get better at it.\n\nIt shows the mindset teams need in software development, stressing that the focus is not on the individual but on collaboration and the value delivered. In Agile, teams work together and prioritize frequent releases with a business focus.\n\nI recommend it if you want to grow how you work with others and understand that being strong on your own is not enough; the team has to work well as a whole."
+        "whyRead": "A great read if you have little experience working in a team or want to get better at it.\n\nIt shows the mindset teams need in software development, stressing that the focus is not on the individual but on collaboration and the value delivered. In Agile, teams work together and prioritize frequent releases with a business focus.\n\nI recommend it if you want to grow how you work with others and understand that being strong on your own is not enough; the team has to work well as a whole.",
+        "coverAlt": "Cover of the Agile book: twisted colorful threads, highlighted title and Casa do Código seal"
       },
       "software-craftsman": {
-        "whyRead": "More than good practices, this book explains what it means to be a software professional.\n\nIt covers ideas like TDD and XP, but what stands out is the author’s real experience and strong focus on community — sharing knowledge, helping others, and growing together.\n\nI recommend it if you want to grow not only technically but also as a professional in the software ecosystem."
+        "whyRead": "More than good practices, this book explains what it means to be a software professional.\n\nIt covers ideas like TDD and XP, but what stands out is the author’s real experience and strong focus on community — sharing knowledge, helping others, and growing together.\n\nI recommend it if you want to grow not only technically but also as a professional in the software ecosystem.",
+        "coverAlt": "Cover of The Software Craftsman: artisan hands carving wood, Robert C. Martin series"
       },
       "clean-architecture-pt": {
-        "whyRead": "I strongly recommend Clean Architecture. It covers software development in a broad way, without tying the ideas to specific languages or frameworks. It explains how to organize a system, split it into modules and components, define responsibilities, and understand the role of each part of the system, and it presents principles and good development practices. The author also explains the history behind these principles: many of these practices appeared because developers faced real problems for decades.\n\nDepending on your experience level, you won't be able to connect every concept to practice right away. Some ideas will make sense immediately, while others become clearer as you gain experience, and I think that is part of the process. In my view, the book's greatest value is how it shapes the way you think about software, especially when dividing responsibilities, organizing components, and making architectural decisions.\n\nI think it's important not to treat everything as an absolute rule. Not every application needs many layers or abstractions. The goal is to understand the principles and know when it makes sense to apply them."
+        "whyRead": "I strongly recommend Clean Architecture. It covers software development in a broad way, without tying the ideas to specific languages or frameworks. It explains how to organize a system, split it into modules and components, define responsibilities, and understand the role of each part of the system, and it presents principles and good development practices. The author also explains the history behind these principles: many of these practices appeared because developers faced real problems for decades.\n\nDepending on your experience level, you won't be able to connect every concept to practice right away. Some ideas will make sense immediately, while others become clearer as you gain experience, and I think that is part of the process. In my view, the book's greatest value is how it shapes the way you think about software, especially when dividing responsibilities, organizing components, and making architectural decisions.\n\nI think it's important not to treat everything as an absolute rule. Not every application needs many layers or abstractions. The goal is to understand the principles and know when it makes sense to apply them.",
+        "coverAlt": "Cover of Arquitetura Limpa: spiral galaxy in shades of blue and white in space"
       },
       "refactoring": {
-        "whyRead": "I'm reading it now. The full recommendation will come when I finish."
+        "whyRead": "I'm reading it now. The full recommendation will come when I finish.",
+        "coverAlt": "Cover of Refatoração by Martin Fowler"
       },
       "python-classic-cs-problems": {
-        "whyRead": "It's next on my reading list. The full recommendation will come after I read it."
+        "whyRead": "It's next on my reading list. The full recommendation will come after I read it.",
+        "coverAlt": "Cover of Problemas Clássicos de Ciência da Computação com Python"
       }
     },
     "read": "Read",
@@ -149,6 +154,17 @@
     "nameLabel": "Name",
     "emailLabel": "Email",
     "messageLabel": "Message",
+    "sourceLabel": "How did you find me?",
+    "sourcePlaceholder": "Select an option (optional)",
+    "sources": {
+      "google": "Google",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "chatgpt": "ChatGPT",
+      "claude": "Claude",
+      "perplexity": "Perplexity",
+      "other": "Other"
+    },
     "submit": "Send message",
     "errorTitle": "Something went wrong",
     "errorDescription": "Your message could not be sent. Please try again in a moment.",
