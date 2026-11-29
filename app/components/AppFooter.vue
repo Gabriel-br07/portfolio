@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { t, locale } = useI18n()
+const localePath = useLocalePath()
 const switchLocalePath = useSwitchLocalePath()
 const { footer } = useAppConfig()
 const year = new Date().getFullYear()
@@ -67,6 +68,8 @@ onMounted(restoreMascots)
             rel="noopener noreferrer"
             @click="trackContactLink(linkedinUrl, 'footer')"
           >{{ t('footer.linkedin') }}</ULink>
+          <ULink :to="localePath('/resume')">{{ t('footer.resume') }}</ULink>
+          <ULink :to="localePath('/ai-info')">{{ t('footer.aiInfo') }}</ULink>
         </span>
         <nav
           :aria-label="t('locale.ariaSwitch')"

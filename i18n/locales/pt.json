@@ -16,7 +16,9 @@
     "mascotsPause": "Pausar animações dos mascotes",
     "mascotsResume": "Retomar animações dos mascotes",
     "bookCall": "Agendar uma conversa",
-    "linkedin": "LinkedIn"
+    "linkedin": "LinkedIn",
+    "resume": "Currículo",
+    "aiInfo": "Perfil resumido"
   },
   "consent": {
     "title": "Cookies",
@@ -148,6 +150,51 @@
     "company": "Empresa",
     "period": "Período",
     "stack": "Stack"
+  },
+  "experienceIndex": {
+    "title": "Experiência",
+    "description": "Experiência profissional de Gabriel Faria: cada função com destaques, stack de tecnologias e uma página de estudo de caso.",
+    "intro": "As funções que exerci, o que fiz em cada uma e as tecnologias que usei. Cada função tem o seu próprio estudo de caso.",
+    "readCase": "Ler o estudo de caso"
+  },
+  "resume": {
+    "title": "Currículo",
+    "description": "Currículo de Gabriel Faria, engenheiro de software backend: resumo, experiência, projetos, habilidades e contatos.",
+    "summary": "Resumo",
+    "experience": "Experiência",
+    "projects": "Projetos",
+    "projectDetails": "Detalhes do projeto",
+    "skills": "Habilidades",
+    "links": "Links",
+    "downloadPdf": "Baixar PDF",
+    "github": "GitHub",
+    "arandu": "Arandu"
+  },
+  "aiInfo": {
+    "title": "Perfil profissional (para pessoas e assistentes de IA)",
+    "description": "Perfil profissional factual de Gabriel Faria: identidade, áreas de foco, experiência, projetos, escrita, perfis oficiais e contato.",
+    "identity": "Identidade",
+    "headline": "Título profissional",
+    "website": "Site",
+    "focus": "Áreas de foco",
+    "experience": "Experiência",
+    "projects": "Projetos",
+    "projectPage": "Página do projeto",
+    "caseStudy": "Estudo de caso",
+    "externalLink": "Link externo",
+    "writing": "Escrita",
+    "writingText": "Artigos publicados na Arandu, listados na página do blog deste site.",
+    "blog": "Blog deste site",
+    "arandu": "Página de autor na Arandu",
+    "profiles": "Perfis oficiais",
+    "linkedin": "LinkedIn",
+    "github": "GitHub",
+    "contact": "Contato",
+    "bookCall": "Agendar uma conversa",
+    "contactForm": "Formulário de contato neste site",
+    "sources": "Fontes",
+    "sourcesText": "Os dados de experiência e projetos desta página vêm das páginas de estudo de caso citadas acima; perfis e links são os oficiais listados aqui.",
+    "lastUpdated": "Última atualização"
   },
   "locale": {
     "ariaSwitch": "Alterar idioma",
