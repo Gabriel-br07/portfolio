@@ -15,6 +15,10 @@ const whyReadText = computed(() =>
   t(`livros.books.${props.book.id}.whyRead`)
 )
 
+const coverAlt = computed(() =>
+  t(`livros.books.${props.book.id}.coverAlt`)
+)
+
 const statusBadge = computed(() => {
   switch (props.book.status) {
     case 'read':
@@ -80,7 +84,7 @@ async function onWhyReadAfterEnter() {
       >
         <NuxtImg
           :src="book.coverSrc"
-          :alt="book.coverAlt"
+          :alt="coverAlt"
           width="168"
           height="252"
           sizes="168px"

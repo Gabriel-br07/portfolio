@@ -66,19 +66,24 @@
     "currentlyReading": "Lendo agora",
     "books": {
       "agile-cdc": {
-        "whyRead": "Ótimo livro para quem tem pouca experiência em trabalhar em equipe ou quer melhorar nesse aspecto.\n\nEle mostra o mindset necessário em times de desenvolvimento, reforçando que o foco não está no indivíduo, mas na colaboração e no valor entregue. No Agile, equipes trabalham de forma conjunta e priorizam entregas frequentes com foco no negócio.\n\nRecomendo para quem quer evoluir na forma de trabalhar em equipe e entender que ser bom individualmente não é suficiente, é preciso funcionar bem como time."
+        "whyRead": "Ótimo livro para quem tem pouca experiência em trabalhar em equipe ou quer melhorar nesse aspecto.\n\nEle mostra o mindset necessário em times de desenvolvimento, reforçando que o foco não está no indivíduo, mas na colaboração e no valor entregue. No Agile, equipes trabalham de forma conjunta e priorizam entregas frequentes com foco no negócio.\n\nRecomendo para quem quer evoluir na forma de trabalhar em equipe e entender que ser bom individualmente não é suficiente, é preciso funcionar bem como time.",
+        "coverAlt": "Capa do livro Agile: fios coloridos trançados, título em destaque e selo Casa do Código"
       },
       "software-craftsman": {
-        "whyRead": "Mais do que boas práticas, este livro mostra o que significa ser um profissional de software.\n\nEle aborda conceitos como TDD e XP, mas o diferencial está nas experiências reais do autor e na forte ênfase em comunidade — compartilhar conhecimento, ajudar outros e evoluir junto.\n\nRecomendo para quem quer crescer não só tecnicamente, mas também como profissional dentro do ecossistema de desenvolvimento."
+        "whyRead": "Mais do que boas práticas, este livro mostra o que significa ser um profissional de software.\n\nEle aborda conceitos como TDD e XP, mas o diferencial está nas experiências reais do autor e na forte ênfase em comunidade — compartilhar conhecimento, ajudar outros e evoluir junto.\n\nRecomendo para quem quer crescer não só tecnicamente, mas também como profissional dentro do ecossistema de desenvolvimento.",
+        "coverAlt": "Capa de The Software Craftsman: mãos de artesão entalhando madeira, série Robert C. Martin"
       },
       "clean-architecture-pt": {
-        "whyRead": "Recomendo bastante o livro Arquitetura Limpa, porque ele aborda o desenvolvimento de software de uma maneira mais abrangente, sem ficar preso a linguagens ou frameworks específicos. Ele fala bastante sobre como organizar um software, dividir módulos e componentes, definir responsabilidades e entender o papel de cada parte do sistema, além de apresentar princípios e boas práticas de desenvolvimento. O autor também mostra um pouco da história por trás desses princípios: muitas dessas práticas surgiram porque desenvolvedores enfrentaram problemas reais durante décadas.\n\nAcredito que, dependendo do seu nível de experiência, você não vai conseguir associar todos os conceitos à prática logo de primeira. Algumas coisas vão fazer sentido imediatamente, outras só ficam mais claras conforme você ganha experiência, e isso faz parte do processo. O maior valor do livro, na minha opinião, é agregar à maneira como você pensa sobre software, principalmente na hora de dividir responsabilidades, organizar componentes e tomar decisões arquiteturais.\n\nSó acho importante não tratar tudo como regra absoluta. Nem toda aplicação precisa de várias camadas ou abstrações. O interessante é entender os princípios e saber quando faz sentido aplicá-los."
+        "whyRead": "Recomendo bastante o livro Arquitetura Limpa, porque ele aborda o desenvolvimento de software de uma maneira mais abrangente, sem ficar preso a linguagens ou frameworks específicos. Ele fala bastante sobre como organizar um software, dividir módulos e componentes, definir responsabilidades e entender o papel de cada parte do sistema, além de apresentar princípios e boas práticas de desenvolvimento. O autor também mostra um pouco da história por trás desses princípios: muitas dessas práticas surgiram porque desenvolvedores enfrentaram problemas reais durante décadas.\n\nAcredito que, dependendo do seu nível de experiência, você não vai conseguir associar todos os conceitos à prática logo de primeira. Algumas coisas vão fazer sentido imediatamente, outras só ficam mais claras conforme você ganha experiência, e isso faz parte do processo. O maior valor do livro, na minha opinião, é agregar à maneira como você pensa sobre software, principalmente na hora de dividir responsabilidades, organizar componentes e tomar decisões arquiteturais.\n\nSó acho importante não tratar tudo como regra absoluta. Nem toda aplicação precisa de várias camadas ou abstrações. O interessante é entender os princípios e saber quando faz sentido aplicá-los.",
+        "coverAlt": "Capa de Arquitetura Limpa: galáxia espiral em tons de azul e branco no espaço"
       },
       "refactoring": {
-        "whyRead": "Estou lendo agora. A recomendação completa virá quando eu terminar."
+        "whyRead": "Estou lendo agora. A recomendação completa virá quando eu terminar.",
+        "coverAlt": "Capa de Refatoração de Martin Fowler"
       },
       "python-classic-cs-problems": {
-        "whyRead": "Próxima leitura da minha lista. A recomendação completa virá depois que eu ler."
+        "whyRead": "Próxima leitura da minha lista. A recomendação completa virá depois que eu ler.",
+        "coverAlt": "Capa de Problemas Clássicos de Ciência da Computação com Python"
       }
     },
     "read": "Lido",
@@ -149,6 +154,17 @@
     "nameLabel": "Nome",
     "emailLabel": "E-mail",
     "messageLabel": "Mensagem",
+    "sourceLabel": "Como você me encontrou?",
+    "sourcePlaceholder": "Selecione uma opção (opcional)",
+    "sources": {
+      "google": "Google",
+      "linkedin": "LinkedIn",
+      "github": "GitHub",
+      "chatgpt": "ChatGPT",
+      "claude": "Claude",
+      "perplexity": "Perplexity",
+      "other": "Outro"
+    },
     "submit": "Enviar mensagem",
     "errorTitle": "Algo deu errado",
     "errorDescription": "Não foi possível enviar sua mensagem. Tente novamente em instantes.",

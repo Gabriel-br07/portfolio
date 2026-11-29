@@ -33,6 +33,7 @@ const others = computed(() => latest.value.slice(1))
       <BlogArticleGrid
         v-if="others.length"
         :articles="others"
+        placement="preview"
       />
       <div data-reveal>
         <UButton

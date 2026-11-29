@@ -6,7 +6,7 @@ const base = 'https://dwcorp.com.br/arandu/br/artigo/introducao-a-cli'
 describe('withShareUtm', () => {
   it('adds the share params to an article link', () => {
     expect(withShareUtm(base)).toBe(
-      `${base}?utm_source=whatsapp&utm_medium=social&utm_campaign=article-share`
+      `${base}?utm_source=gabrielfaria.dev.br&utm_medium=referral&utm_campaign=portfolio`
     )
   })
 
@@ -17,7 +17,7 @@ describe('withShareUtm', () => {
 
   it('keeps existing query params and overrides only the utm ones', () => {
     expect(withShareUtm(`${base}?ref=home&utm_source=old`)).toBe(
-      `${base}?ref=home&utm_source=whatsapp&utm_medium=social&utm_campaign=article-share`
+      `${base}?ref=home&utm_source=gabrielfaria.dev.br&utm_medium=referral&utm_campaign=portfolio`
     )
   })
 })
@@ -28,7 +28,7 @@ describe('canonicalArticleUrl', () => {
   })
 
   it('keeps other params, including utm params it did not add', () => {
-    expect(canonicalArticleUrl(`${base}?ref=home&utm_term=x&utm_source=whatsapp`)).toBe(
+    expect(canonicalArticleUrl(`${base}?ref=home&utm_term=x&utm_source=gabrielfaria.dev.br`)).toBe(
       `${base}?ref=home&utm_term=x`
     )
   })

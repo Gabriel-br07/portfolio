@@ -18,15 +18,24 @@ const { isOpen, screen, open, close, reset } = useContactModal()
 const localePath = useLocalePath()
 const { track } = useAnalytics()
 
+const SOURCE_OPTIONS = ['google', 'linkedin', 'github', 'chatgpt', 'claude', 'perplexity', 'other'] as const
+type ContactSource = typeof SOURCE_OPTIONS[number]
+
 const name = ref('')
 const email = ref('')
 const message = ref('')
+const source = ref<ContactSource | undefined>(undefined)
+const sourceItems = computed(() => SOURCE_OPTIONS.map(value => ({
+  label: t(`contactModal.sources.${value}`),
+  value
+})))
 const submitStatus = ref<'idle' | 'loading' | 'error'>('idle')
 
 function resetForm() {
   name.value = ''
   email.value = ''
   message.value = ''
+  source.value = undefined
   submitStatus.value = 'idle'
 }
 
@@ -79,16 +88,18 @@ async function onSubmit() {
 
   submitStatus.value = 'loading'
   try {
+    const body: { access_key: string, name: string, email: string, message: string, source?: ContactSource } = {
+      access_key: accessKey,
+      name: name.value,
+      email: email.value,
+      message: message.value
+    }
+    if (source.value) body.source = source.value
     const res = await $fetch<{ success?: boolean, message?: string }>(
       'https://api.web3forms.com/submit',
       {
         method: 'POST',
-        body: {
-          access_key: accessKey,
-          name: name.value,
-          email: email.value,
-          message: message.value
-        }
+        body
       }
     )
     if (res.success) {
@@ -219,6 +230,19 @@ const modalDescription = computed(() => {
                 :rows="5"
                 autoresize
                 required
+                class="w-full"
+              />
+            </UFormField>
+
+            <UFormField
+              :label="t('contactModal.sourceLabel')"
+              name="source"
+            >
+              <USelect
+                v-model="source"
+                :items="sourceItems"
+                :placeholder="t('contactModal.sourcePlaceholder')"
+                name="source"
                 class="w-full"
               />
             </UFormField>

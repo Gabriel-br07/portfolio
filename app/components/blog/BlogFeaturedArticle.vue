@@ -2,6 +2,7 @@
 const props = withDefaults(defineProps<{ article: Article, compact?: boolean, headingLevel?: 'h2' | 'h3' }>(), { headingLevel: 'h3' })
 
 const { t, locale } = useI18n()
+const { track } = useAnalytics()
 
 const formattedDate = computed(() => new Intl.DateTimeFormat(locale.value, {
   dateStyle: 'long',
@@ -10,6 +11,7 @@ const formattedDate = computed(() => new Intl.DateTimeFormat(locale.value, {
 
 const tags = computed(() => props.article.categories.slice(0, 3))
 const linkLabel = computed(() => `${props.article.title} ${t('blog.externalLink')}`)
+const articleSlug = computed(() => articleSlugFromUrl(props.article.url))
 </script>
 
 <template>
@@ -38,6 +40,7 @@ const linkLabel = computed(() => `${props.article.title} ${t('blog.externalLink'
           rel="noopener noreferrer"
           :aria-label="linkLabel"
           class="outline-none after:absolute after:inset-0 after:content-['']"
+          @click="track('click_article', { article: articleSlug, placement: 'featured' })"
         >{{ article.title }}</a>
       </component>
       <p

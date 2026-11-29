@@ -1,9 +1,10 @@
-// Tracking params added to Arandu article links shown on the site. Single source of truth:
-// the server adds them (`withShareUtm`) and structured data removes them (`canonicalArticleUrl`).
+// Tracking params added to Arandu article links shown on the site, identifying the portfolio
+// as the referrer. Single source of truth: the server adds them (`withShareUtm`) and
+// structured data removes them (`canonicalArticleUrl`).
 const SHARE_UTM: Record<string, string> = {
-  utm_source: 'whatsapp',
-  utm_medium: 'social',
-  utm_campaign: 'article-share'
+  utm_source: 'gabrielfaria.dev.br',
+  utm_medium: 'referral',
+  utm_campaign: 'portfolio'
 }
 
 /** Idempotent: setting the same params again leaves the URL unchanged. */
