@@ -13,7 +13,7 @@ const subtitle = computed(() => `${name} · ${t('seo.jobTitle')}`)
 const linkItems = computed(() => [
   { label: t('footer.linkedin'), to: links.linkedin },
   { label: t('resume.github'), to: links.github },
-  { label: t('resume.arandu'), to: links.arandu },
+  { label: t('resume.arandu'), to: aranduAuthorUrl(locale.value) },
   { label: t('footer.bookCall'), to: links.meeting }
 ])
 

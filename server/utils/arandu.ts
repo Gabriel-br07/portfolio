@@ -2,8 +2,7 @@ import { XMLParser } from 'fast-xml-parser'
 import type { Article, ArticleLocale } from '../../shared/types/article'
 // Explicit relative import: scripts/sync-articles.mts runs this file under plain Node (no Nuxt auto-imports).
 import { withShareUtm } from '../../shared/utils/article-utm'
-
-const FEED_LANG: Record<ArticleLocale, string> = { en: 'en', pt: 'br', es: 'es' }
+import { ARANDU_LANG as FEED_LANG } from '../../shared/utils/profile'
 
 export const ARTICLE_LOCALES = Object.keys(FEED_LANG) as ArticleLocale[]
 

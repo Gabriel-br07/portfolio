@@ -62,9 +62,10 @@ usePageJsonLd(`experience-${slug.value}-jsonld`, () => {
       'roleName': data.value?.item.position.replace(/\s+(at|na|en)$/i, ''),
       // The content only has a display string for the period, so no ISO start/end dates are invented here.
       'description': data.value?.item.summary,
-      'inLanguage': locale.value,
       'memberOf': { '@type': 'Organization', 'name': company?.name, 'url': company?.url }
     },
+    // schema.org Role pattern: Person → memberOf → Role → memberOf → Organization (merged into the Person node by @id).
+    { '@id': personId(siteUrl), 'memberOf': { '@id': `${url}#role` } },
     // Same trail as the visible crumbs: Home → Experience index (a real page, not a `/#experience` fragment) → this case.
     breadcrumbNode([
       { name: t('experience.breadcrumbHome'), url: localeHomeUrl.value },

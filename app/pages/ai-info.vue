@@ -12,6 +12,7 @@ const projects = computed(() => profile.data.value?.projects ?? [])
 // Headline first, then the first eight topics of the Person `knowsAbout`.
 const focusAreas = computed(() => [t('seo.jobTitle'), ...knowsAbout.slice(0, 8)])
 const contactFormUrl = computed(() => `${localePath('/')}#contact`)
+const aranduUrl = computed(() => aranduAuthorUrl(locale.value))
 
 usePageSeo(() => ({
   title: t('aiInfo.title'),
@@ -100,7 +101,7 @@ usePageJsonLd('ai-info-jsonld', () => [
               v-for="item in experience"
               :key="item.slug"
             >
-              {{ item.position }} {{ item.company?.name }}, {{ item.date }}.
+              {{ t('aiInfo.experienceItem', { position: item.position, company: item.company?.name, date: item.date }) }}
               <ULink :to="localePath(`/experience/${item.slug}`)">{{ t('aiInfo.caseStudy') }}</ULink>
             </li>
           </ul>
@@ -118,9 +119,9 @@ usePageJsonLd('ai-info-jsonld', () => [
               v-for="project in projects"
               :key="project.slug"
             >
-              {{ project.title }}.
+              {{ t('aiInfo.projectItem', { title: project.title }) }}
               <ULink :to="localePath(`/projects/${project.slug}`)">{{ t('aiInfo.projectPage') }}</ULink>
-              ·
+              <span aria-hidden="true">·</span>
               <ULink
                 :to="project.url"
                 target="_blank"
@@ -146,7 +147,7 @@ usePageJsonLd('ai-info-jsonld', () => [
             </li>
             <li>
               <ULink
-                :to="links.arandu"
+                :to="aranduUrl"
                 target="_blank"
                 rel="noopener"
               >{{ t('aiInfo.arandu') }}</ULink>
@@ -178,7 +179,7 @@ usePageJsonLd('ai-info-jsonld', () => [
             </li>
             <li>
               <ULink
-                :to="links.arandu"
+                :to="aranduUrl"
                 target="_blank"
                 rel="noopener"
               >{{ t('aiInfo.arandu') }}</ULink>

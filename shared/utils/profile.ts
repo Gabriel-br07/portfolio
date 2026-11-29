@@ -1,9 +1,21 @@
+import type { ArticleLocale } from '../types/article'
+
 export const PERSON_NAME = 'Gabriel Faria'
+
+/** Arandu's URL language segment per site locale (Portuguese is `br`). Shared by the author page and the feed. */
+export const ARANDU_LANG: Record<ArticleLocale, string> = { en: 'en', pt: 'br', es: 'es' }
+
+/** Arandu author page in the visitor's language; unknown locales fall back to English. */
+export function aranduAuthorUrl(locale: string): string {
+  const lang = Object.hasOwn(ARANDU_LANG, locale) ? ARANDU_LANG[locale as ArticleLocale] : ARANDU_LANG.en
+  return `https://dwcorp.com.br/arandu/${lang}/autor/gabriel-faria`
+}
 
 export const PROFILE_LINKS = {
   linkedin: 'https://www.linkedin.com/in/faria0703',
   github: 'https://github.com/Gabriel-br07',
-  arandu: 'https://dwcorp.com.br/arandu/en/autor/gabriel-faria',
+  // Canonical (English) page, used for Person.sameAs and llms.txt; pages link the localized one.
+  arandu: aranduAuthorUrl('en'),
   meeting: 'https://cal.com/gabriel-faria07'
 } as const
 

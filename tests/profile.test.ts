@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { join } from 'node:path'
-import { currentEmployer, PERSON_NAME, PROFILE_LINKS, PROFILE_UPDATED_AT, SAME_AS } from '../shared/utils/profile'
+import { aranduAuthorUrl, currentEmployer, PERSON_NAME, PROFILE_LINKS, PROFILE_UPDATED_AT, SAME_AS } from '../shared/utils/profile'
 
 describe('profile constants', () => {
   it('exposes the public name', () => {
@@ -10,6 +10,21 @@ describe('profile constants', () => {
 
   it('keeps the three sameAs profiles as the first entries of the links', () => {
     expect(SAME_AS).toEqual([PROFILE_LINKS.linkedin, PROFILE_LINKS.github, PROFILE_LINKS.arandu])
+  })
+})
+
+describe('aranduAuthorUrl', () => {
+  it.each([
+    ['en', 'en'],
+    ['pt', 'br'],
+    ['es', 'es'],
+    ['fr', 'en']
+  ])('maps locale %s to the Arandu %s author page', (locale, lang) => {
+    expect(aranduAuthorUrl(locale)).toBe(`https://dwcorp.com.br/arandu/${lang}/autor/gabriel-faria`)
+  })
+
+  it('keeps the English page as the canonical profile link', () => {
+    expect(PROFILE_LINKS.arandu).toBe(aranduAuthorUrl('en'))
   })
 })
 
