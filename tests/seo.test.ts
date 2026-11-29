@@ -13,8 +13,6 @@ const PUBLIC_DIR = join(ROOT, '.output/public')
 const SITE = 'https://gabrielfaria.dev.br'
 const LOCALES = ['en', 'pt', 'es']
 const DEFAULT_LOCALE = 'en'
-// Public pages deliberately left out of the sitemap (noindex or placeholders).
-const NOT_INDEXABLE_PAGES = ['speaking']
 
 const built = existsSync(join(PUBLIC_DIR, 'sitemap_index.xml'))
 const suite = built ? describe : describe.skip
@@ -66,22 +64,29 @@ const experienceSlugs = existsSync(experienceDir)
   ? readdirSync(experienceDir).filter(f => f.endsWith('.yml')).map(f => f.replace(/\.yml$/, ''))
   : []
 
+// Project case studies: file names in content/projects/ lowercased (same rule as `projectSlug`).
+const projectsDir = join(ROOT, 'content/projects')
+const projectSlugs = existsSync(projectsDir)
+  ? readdirSync(projectsDir).filter(f => f.endsWith('.yml')).map(f => f.replace(/\.yml$/, '').toLowerCase())
+  : []
+
 function expectedUrls(): string[] {
   const pagesDir = join(ROOT, 'app/pages')
-  // `about.vue` and `blog/index.vue` both map to a single static route.
+  // `about.vue` and `blog/index.vue` both map to a single static route. `projects/` only counts through its
+  // `index.vue`; its `[slug].vue` is the dynamic case-study route below, not a static page.
   const pages = readdirSync(pagesDir, { withFileTypes: true })
     .flatMap((f) => {
       if (f.isFile() && f.name.endsWith('.vue')) return [f.name.replace(/\.vue$/, '')]
       if (f.isDirectory() && existsSync(join(pagesDir, f.name, 'index.vue'))) return [f.name]
       return []
     })
-    .filter(p => !NOT_INDEXABLE_PAGES.includes(p))
-  // Dynamic route /experience/[slug]: one URL per file in content/experience/.
+  // Dynamic routes /experience/[slug] and /projects/[slug]: one URL per file in content/.
   return LOCALES.flatMap((locale) => {
     const prefix = locale === DEFAULT_LOCALE ? '' : `/${locale}`
     return [
       ...pages.map(page => `${SITE}${prefix}${page === 'index' ? '' : `/${page}`}`),
-      ...experienceSlugs.map(slug => `${SITE}${prefix}/experience/${slug}`)
+      ...experienceSlugs.map(slug => `${SITE}${prefix}/experience/${slug}`),
+      ...projectSlugs.map(slug => `${SITE}${prefix}/projects/${slug}`)
     ]
   })
 }
@@ -197,10 +202,41 @@ suite('every sitemap page', () => {
   })
 })
 
-suite('excluded pages', () => {
-  it('keeps /speaking noindex', () => {
-    const html = readFileSync(join(PUBLIC_DIR, 'speaking/index.html'), 'utf8')
-    expect(tags(html, /<meta[^>]*name="robots"[^>]*content="([^"]+)"/g).join(',')).toMatch(/noindex/)
+suite('project case studies', () => {
+  it('prerenders the case text of /projects/rag in the HTML (not only in the modal)', () => {
+    const html = readFileSync(join(PUBLIC_DIR, 'projects/rag/index.html'), 'utf8')
+    const yml = readFileSync(join(ROOT, 'content/projects/RAG.yml'), 'utf8')
+    const problem = (yml.match(/^problem:\s*"(.*)"\s*$/m) ?? [])[1] ?? ''
+    expect(problem.length, 'RAG.yml problem').toBeGreaterThanOrEqual(40)
+    expect(html).toMatch(/<h2[\s>]/)
+    expect(html).toContain(problem.slice(0, 40))
+  })
+})
+
+suite('redirect sources and stray shells', () => {
+  const redirects = [
+    { source: 'speaking', target: 'about' },
+    { source: 'livros', target: 'books' }
+  ]
+
+  it('prerenders each redirect source as a meta refresh to its localized target', () => {
+    for (const { source, target } of redirects) {
+      for (const prefix of ['', 'pt/', 'es/']) {
+        const html = readFileSync(join(PUBLIC_DIR, `${prefix}${source}/index.html`), 'utf8')
+        expect(html, `${prefix}${source}`).toMatch(new RegExp(`http-equiv="refresh"[^>]*url=/${prefix}${target}"`))
+      }
+    }
+  })
+
+  it('writes no double-prefixed or /sitemap.xml shell pages', () => {
+    for (const a of ['pt', 'es']) {
+      for (const b of ['pt', 'es']) {
+        const path = `${a}/${b}`
+        expect(existsSync(join(PUBLIC_DIR, path)), path).toBe(false)
+      }
+      const shell = `${a}/sitemap.xml`
+      expect(existsSync(join(PUBLIC_DIR, shell)), shell).toBe(false)
+    }
   })
 })
 

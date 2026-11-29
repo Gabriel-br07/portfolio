@@ -7,7 +7,7 @@ export function resolveGaMeasurementId(raw: unknown): string {
 }
 
 export type ContactMethod = 'linkedin' | 'github' | 'email' | 'meeting'
-export type ContactPlacement = 'hero' | 'footer' | 'contact_modal' | 'speaking' | 'projects'
+export type ContactPlacement = 'hero' | 'footer' | 'contact_modal' | 'projects'
 
 /**
  * Custom GA4 events. Event and parameter names are snake_case and at most 40 characters,
