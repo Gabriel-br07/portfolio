@@ -29,7 +29,7 @@ const articleSlug = computed(() => articleSlugFromUrl(props.article.url))
         :src="article.cover"
         width="1200"
         height="630"
-        sizes="100vw md:50vw lg:560px"
+        sizes="sm:100vw md:50vw lg:560px"
         class="size-full object-cover motion-safe:transition-transform motion-safe:duration-300 motion-safe:group-hover:scale-[1.02]"
         decoding="async"
         alt=""

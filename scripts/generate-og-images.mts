@@ -1,14 +1,16 @@
 // Regenerates the share (Open Graph / Twitter) images: `pnpm generate:og`.
 // Needs a Chromium-based browser (CHROME_PATH, or google-chrome / chromium / brave-browser in PATH) and
-// internet access for the Public Sans font. Output: public/images/seo/og-home.png and og-<slug>.png (1200x630).
+// internet access for the Public Sans font. Output (1200x630) in public/images/seo/: og-home.png,
+// og-<slug>.png per case study and og-project-<slug>.png per project.
 // Runs on plain Node (type stripping): keep this file free of TS-only syntax such as enums.
 import { spawnSync } from 'node:child_process'
-import { mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
+import { mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import sharp from 'sharp'
 import { DARK_LOGO_VARIANTS } from '../app/utils/experienceLogos.ts'
+import { projectSlug } from '../app/utils/projects.ts'
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url))
 const OUT_DIR = join(ROOT, 'public/images/seo')
@@ -16,6 +18,7 @@ const WIDTH = 1200
 const HEIGHT = 630
 const MAX_BYTES = 300 * 1024
 const NAME = 'Gabriel Faria'
+const PROJECT_ACCENT = '#3b82f6'
 const DOMAIN = new URL(process.env.NUXT_PUBLIC_SITE_URL || 'https://gabrielfaria.dev.br').host
 
 function fail(message: string): never {
@@ -83,10 +86,15 @@ function homeCard(role: string): Card {
   }
 }
 
-function caseCard(slug: string, title: string, logo: string, accent: string): Card {
+function logoImage(logo: string): string {
   const darkVariant = DARK_LOGO_VARIANTS[logo]
   // A logo without a dark-theme variant (dark artwork) sits on a light badge so it stays readable.
-  const logoHtml = `<img class="logo${darkVariant ? '' : ' badge'}" src="${dataUri(darkVariant ?? logo)}" alt="">`
+  return `<img class="logo${darkVariant ? '' : ' badge'}" src="${dataUri(darkVariant ?? logo)}" alt="">`
+}
+
+function caseCard(slug: string, title: string, accent: string, logo?: string): Card {
+  // Without a logo an empty block keeps the title vertically centred.
+  const logoHtml = logo ? logoImage(logo) : '<div></div>'
   return {
     id: slug,
     html: `<style>${BASE_CSS}
@@ -120,7 +128,11 @@ function buildCards(): Card[] {
     const logo = match(block, /^ {8}logo: "([^"]+)"/m, `logo of ${slug}`)
     const accent = match(block, /^ {8}colorDark: "(#[0-9a-fA-F]{6})"/m, `colorDark of ${slug}`)
     const title = match(read(`content/experience/${slug}.yml`), /^title: "(.+)"/m, `title of ${slug}`)
-    cards.push(caseCard(slug, title, logo, accent))
+    cards.push(caseCard(slug, title, accent, logo))
+  }
+  for (const file of readdirSync(join(ROOT, 'content/projects')).filter(f => f.endsWith('.yml'))) {
+    const title = match(read(`content/projects/${file}`), /^title: "?(.+?)"?$/m, `title of ${file}`)
+    cards.push(caseCard(`project-${projectSlug(file)}`, title, PROJECT_ACCENT))
   }
   return cards
 }

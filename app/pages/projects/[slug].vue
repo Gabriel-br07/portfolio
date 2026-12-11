@@ -14,12 +14,21 @@ if (!project.value) {
   })
 }
 
-// Meta description: the project description cut at a word boundary (no custom share image, the global one stays).
+// Meta description: the project description cut at a word boundary.
 const description = computed(() => truncateAtWord(project.value?.description ?? '', 160))
 const isRepository = computed(() => project.value?.url.includes('github.com') ?? false)
 
+// One generated share image per project (`pnpm generate:og`).
+const ogImagePath = computed(() => `/images/seo/og-project-${slug.value}.png`)
+
 usePageSeo(() => project.value
-  ? { title: project.value.title, description: description.value, ogType: 'article' }
+  ? {
+      title: project.value.title,
+      description: description.value,
+      ogType: 'article',
+      image: ogImagePath.value,
+      imageAlt: t('projects.ogImageAlt', { title: project.value.title })
+    }
   : null)
 
 const breadcrumbs = computed(() => [
@@ -44,7 +53,8 @@ usePageJsonLd(`project-${slug.value}-jsonld`, () => {
         inLanguage: locale.value,
         siteUrl,
         localeHomeUrl: localeHomeUrl.value,
-        mainEntityId: `${url}#project`
+        mainEntityId: `${url}#project`,
+        image: { url: resolveOgImage(siteUrl, ogImagePath.value), width: OG_IMAGE_WIDTH, height: OG_IMAGE_HEIGHT }
       }),
       author: { '@id': personId(siteUrl) }
     },

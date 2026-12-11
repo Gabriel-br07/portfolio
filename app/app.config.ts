@@ -45,21 +45,21 @@ export default defineAppConfig({
     colorMode: false,
     links: [
       {
-        'icon': 'i-simple-icons-linkedin',
-        'to': 'https://www.linkedin.com/in/faria0703',
-        'target': '_blank',
-        'aria-label': 'Gabriel Faria on LinkedIn'
+        icon: 'i-simple-icons-linkedin',
+        to: 'https://www.linkedin.com/in/faria0703',
+        target: '_blank',
+        labelKey: 'footer.social.linkedin'
       },
       {
-        'icon': 'i-simple-icons-github',
-        'to': 'https://github.com/Gabriel-br07',
-        'target': '_blank',
-        'aria-label': 'Gabriel Faria on GitHub'
+        icon: 'i-simple-icons-github',
+        to: 'https://github.com/Gabriel-br07',
+        target: '_blank',
+        labelKey: 'footer.social.github'
       },
       {
-        'icon': 'i-lucide-mail',
-        'to': '#contact',
-        'aria-label': 'Email Gabriel Faria'
+        icon: 'i-lucide-mail',
+        to: '#contact',
+        labelKey: 'footer.social.email'
       }
     ]
   }

@@ -1,6 +1,7 @@
 import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs'
 import { join } from 'node:path'
 import { describe, expect, it } from 'vitest'
+import { projectSlug } from '../app/utils/projects'
 
 const ROOT = process.cwd()
 const SEO_DIR = join(ROOT, 'public/images/seo')
@@ -16,7 +17,11 @@ describe('share images (public/images/seo)', () => {
     expect(slugs.length).toBeGreaterThan(0)
   })
 
-  for (const id of ['home', ...slugs]) {
+  const projects = readdirSync(join(ROOT, 'content/projects'))
+    .filter(f => f.endsWith('.yml'))
+    .map(f => `project-${projectSlug(f)}`)
+
+  for (const id of ['home', ...slugs, ...projects]) {
     const file = join(SEO_DIR, `og-${id}.png`)
 
     it(`og-${id}.png exists, is a 1200x630 PNG and at most 300 KB`, () => {

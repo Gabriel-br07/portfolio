@@ -71,6 +71,11 @@ export function useTypedHumanized(
     const text = toValue(finalText).trim()
     if (!text) return
 
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+      el.textContent = text
+      return
+    }
+
     const single = buildSingleTypedString(text)
     if (!single) return
 

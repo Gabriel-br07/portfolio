@@ -18,7 +18,16 @@
     "bookCall": "Agendar uma conversa",
     "linkedin": "LinkedIn",
     "resume": "Currículo",
-    "aiInfo": "Perfil resumido"
+    "aiInfo": "Perfil resumido",
+    "social": {
+      "linkedin": "Gabriel Faria no LinkedIn",
+      "github": "Gabriel Faria no GitHub",
+      "email": "Enviar e-mail para Gabriel Faria"
+    }
+  },
+  "theme": {
+    "switchToDark": "Mudar para o modo escuro",
+    "switchToLight": "Mudar para o modo claro"
   },
   "consent": {
     "title": "Cookies",
@@ -107,6 +116,7 @@
     "profileAlt": "Foto de perfil de Gabriel Faria"
   },
   "projects": {
+    "ogImageAlt": "{title}, de Gabriel Faria",
     "viewDetails": "Ver detalhes",
     "detailsTitle": "Detalhes do projeto",
     "close": "Fechar",

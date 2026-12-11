@@ -18,7 +18,16 @@
     "bookCall": "Book a call",
     "linkedin": "LinkedIn",
     "resume": "Resume",
-    "aiInfo": "Profile facts"
+    "aiInfo": "Profile facts",
+    "social": {
+      "linkedin": "Gabriel Faria on LinkedIn",
+      "github": "Gabriel Faria on GitHub",
+      "email": "Email Gabriel Faria"
+    }
+  },
+  "theme": {
+    "switchToDark": "Switch to dark mode",
+    "switchToLight": "Switch to light mode"
   },
   "consent": {
     "title": "Cookies",
@@ -107,6 +116,7 @@
     "profileAlt": "Gabriel Faria profile photo"
   },
   "projects": {
+    "ogImageAlt": "{title}, by Gabriel Faria",
     "viewDetails": "View details",
     "detailsTitle": "Project details",
     "close": "Close",

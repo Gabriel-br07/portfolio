@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import type { IndexCollectionItem } from '@nuxt/content'
 
-const { footer, global } = useAppConfig()
+const { global } = useAppConfig()
+const socialLinks = useSocialLinks()
 const { t } = useI18n()
 const { open: openContactModal } = useContactModal()
 const { track, trackContactLink } = useAnalytics()
@@ -17,8 +18,7 @@ defineProps<{
 
 /** Hero already has a View LinkedIn CTA; omit duplicate LinkedIn icon here. */
 const heroSocialLinks = computed(() => {
-  const links = footer?.links ?? []
-  return links.filter((link) => {
+  return socialLinks.value.filter((link) => {
     const to = String((link as { to?: string }).to ?? '')
     const icon = String((link as { icon?: string }).icon ?? '')
     if (icon.includes('linkedin')) return false

@@ -4,6 +4,7 @@ const colorMode = useColorMode()
 const nextTheme = computed(() => (colorMode.value === 'dark' ? 'light' : 'dark'))
 
 const { track } = useAnalytics()
+const { t } = useI18n()
 
 const switchTheme = () => {
   const theme = nextTheme.value
@@ -12,7 +13,8 @@ const switchTheme = () => {
 }
 
 const startViewTransition = (event: MouseEvent) => {
-  if (!document.startViewTransition) {
+  // The wipe is a WAAPI animation, so the CSS reduced-motion rules do not cover it.
+  if (!document.startViewTransition || window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
     switchTheme()
     return
   }
@@ -50,7 +52,7 @@ const startViewTransition = (event: MouseEvent) => {
 <template>
   <ClientOnly>
     <UButton
-      :aria-label="`Switch to ${nextTheme} mode`"
+      :aria-label="t(nextTheme === 'dark' ? 'theme.switchToDark' : 'theme.switchToLight')"
       :icon="`i-lucide-${nextTheme === 'dark' ? 'sun' : 'moon'}`"
       color="neutral"
       variant="ghost"

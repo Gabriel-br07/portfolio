@@ -79,7 +79,14 @@ watch(
   }
 )
 
-async function onSubmit() {
+// Each step replaces the focused control, so focus follows to the new content. Not run on open: there is no `appear`.
+function focusStep(step: Element) {
+  step.querySelector<HTMLElement>('[data-autofocus]')?.focus()
+}
+
+async function onSubmit(event: Event) {
+  // The submit button is disabled while loading, which drops focus.
+  const submitButton = (event as SubmitEvent).submitter
   const accessKey = String(runtimeConfig.public.web3formsAccessKey ?? '').trim()
   if (!accessKey) {
     submitStatus.value = 'error'
@@ -111,6 +118,11 @@ async function onSubmit() {
     }
   } catch {
     submitStatus.value = 'error'
+  }
+
+  if (submitStatus.value === 'error') {
+    await nextTick()
+    submitButton?.focus()
   }
 }
 
@@ -145,6 +157,7 @@ const modalDescription = computed(() => {
           leave-active-class="transition duration-150 ease-in"
           leave-from-class="opacity-100 translate-y-0"
           leave-to-class="opacity-0 -translate-y-1"
+          @after-enter="focusStep"
         >
           <div
             v-if="screen === 'choice'"
@@ -152,6 +165,7 @@ const modalDescription = computed(() => {
             class="flex flex-col gap-3 sm:flex-row sm:gap-4"
           >
             <UButton
+              data-autofocus
               :to="meetingUrl"
               target="_blank"
               rel="noopener noreferrer"
@@ -199,6 +213,7 @@ const modalDescription = computed(() => {
             >
               <UInput
                 v-model="name"
+                data-autofocus
                 name="name"
                 autocomplete="name"
                 required
@@ -249,6 +264,7 @@ const modalDescription = computed(() => {
 
             <UAlert
               v-if="submitStatus === 'error'"
+              role="alert"
               color="error"
               variant="subtle"
               :title="t('contactModal.errorTitle')"
@@ -277,7 +293,11 @@ const modalDescription = computed(() => {
                 class="size-6"
               />
             </div>
-            <p class="text-sm text-muted">
+            <p
+              data-autofocus
+              tabindex="-1"
+              class="text-sm text-muted"
+            >
               {{ t('contactModal.successDescription') }}
             </p>
             <UButton

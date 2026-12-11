@@ -5,6 +5,7 @@ const switchLocalePath = useSwitchLocalePath()
 const { footer } = useAppConfig()
 const year = new Date().getFullYear()
 const { open: openContactModal } = useContactModal()
+const socialLinks = useSocialLinks()
 const { active: mascotsActive, restore: restoreMascots, setActive: setMascotsActive } = useMascots()
 
 // Plain crawlable links to the same page in every language (the header dropdown only renders on click).
@@ -50,12 +51,14 @@ onMounted(restoreMascots)
       <div class="flex flex-col items-center gap-1 text-center lg:items-start lg:text-left">
         <span>{{ t('footer.credits', { year }) }}</span>
         <ULink
+          class="inline-flex min-h-6 min-w-6 items-center justify-center"
           to="https://github.com/xixicc186/clawd-emotes-skill"
           target="_blank"
           rel="noopener noreferrer"
         >{{ t('footer.mascotCredit') }}</ULink>
-        <span class="flex gap-3">
+        <span class="flex flex-wrap justify-center gap-x-3 lg:justify-start">
           <ULink
+            class="inline-flex min-h-6 min-w-6 items-center justify-center"
             :to="global.meetingLink"
             target="_blank"
             rel="noopener noreferrer"
@@ -63,17 +66,24 @@ onMounted(restoreMascots)
           >{{ t('footer.bookCall') }}</ULink>
           <ULink
             v-if="linkedinUrl"
+            class="inline-flex min-h-6 min-w-6 items-center justify-center"
             :to="linkedinUrl"
             target="_blank"
             rel="noopener noreferrer"
             @click="trackContactLink(linkedinUrl, 'footer')"
           >{{ t('footer.linkedin') }}</ULink>
-          <ULink :to="localePath('/resume')">{{ t('footer.resume') }}</ULink>
-          <ULink :to="localePath('/ai-info')">{{ t('footer.aiInfo') }}</ULink>
+          <ULink
+            class="inline-flex min-h-6 min-w-6 items-center justify-center"
+            :to="localePath('/resume')"
+          >{{ t('footer.resume') }}</ULink>
+          <ULink
+            class="inline-flex min-h-6 min-w-6 items-center justify-center"
+            :to="localePath('/ai-info')"
+          >{{ t('footer.aiInfo') }}</ULink>
         </span>
         <nav
           :aria-label="t('locale.ariaSwitch')"
-          class="flex gap-3"
+          class="flex flex-wrap justify-center gap-x-3 lg:justify-start"
         >
           <NuxtLink
             v-for="item in localeLinks"
@@ -82,7 +92,7 @@ onMounted(restoreMascots)
             :hreflang="item.code"
             :lang="item.code"
             :aria-current="item.code === locale ? 'true' : undefined"
-            class="hover:text-default aria-[current=true]:font-semibold aria-[current=true]:text-default"
+            class="inline-flex min-h-6 min-w-6 items-center justify-center hover:text-default aria-[current=true]:font-semibold aria-[current=true]:text-default"
             @click="onLocaleClick(item.code)"
           >
             {{ item.label }}
@@ -92,9 +102,9 @@ onMounted(restoreMascots)
     </template>
 
     <template #right>
-      <template v-if="footer?.links?.length">
+      <template v-if="socialLinks.length">
         <template
-          v-for="(link, index) of footer?.links"
+          v-for="(link, index) of socialLinks"
           :key="index"
         >
           <UButton
