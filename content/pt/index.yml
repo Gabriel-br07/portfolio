@@ -40,14 +40,14 @@ experience:
         color: "#0e7490"
         colorDark: "#22d3ee"
     - slug: "dwcorp"
-      position: "Full-Stack Software Developer na"
+      position: "Desenvolvedor backend/full stack na"
       date: "fev. 2025 — jul. 2026"
-      summary: "Soluções de software em integrações corporativas, pagamentos, autenticação, performance e fluxos de comunicação com IA, entregues com testes, CI/CD e observabilidade."
+      summary: "Fábrica de software com entregas full stack para clientes: backend, front-end, integrações, testes e CI/CD, com validação em produção após o deploy."
       highlights:
-        - "Servidor MCP e adaptador de mensagens com NATS conectando agentes de IA ao Telegram e WhatsApp"
-        - "Autenticação redesenhada, com cerca de 70% menos erros HTTP 401 recorrentes"
-        - "Cache Redis: tempo de resposta das rotas cacheadas 20–35% menor"
-      stack: ["Python", "Django", "Go", "Vue", "React", "C#", "Redis", "Stripe", "NATS", "MCP"]
+        - "Autenticação redesenhada, eliminando 401s em casos-limite"
+        - "Pagamentos Stripe ponta a ponta com Django REST Framework"
+        - "Cache Redis: latência das rotas cacheadas na ordem de 20–35% menor"
+      stack: ["Python", "Django", "Go", "Vue", "React", "Redis"]
       company:
         name: "DW Corp"
         logo: "/logos/DW-Corp-logo.svg"
@@ -55,7 +55,7 @@ experience:
         color: "#27272a"
         colorDark: "#e4e4e7"
     - slug: "serpro"
-      position: "Estagiário de TI na"
+      position: "Estagiário de TI no"
       date: "mai. 2024 — fev. 2025"
       summary: "Iniciativas de negócio e tecnologia em um grande ambiente federal de TI: levantamento de requisitos com stakeholders e tradução de necessidades em soluções."
       highlights:

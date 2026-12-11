@@ -122,7 +122,7 @@ export default defineContentConfig({
       ],
       schema: z.object({
         slug: z.string().nonempty(),
-        // H1 and SEO title (the clean role title; `position` in index.yml keeps its trailing "at/na/en" for llms.txt).
+        // H1 and SEO title (the clean role title; `position` in index.yml keeps its trailing "at/na/no/en" for llms.txt).
         title: z.string().nonempty(),
         // Meta description, keep it under ~160 characters.
         description: z.string().nonempty().max(165),

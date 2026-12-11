@@ -9,7 +9,7 @@ export default defineAppConfig({
     },
     available: true,
     meetingLink: 'https://cal.com/gabriel-faria07',
-    // Topics exposed as `knowsAbout` in the Person JSON-LD (technologies used in the projects).
+    // Topics exposed as `knowsAbout` in the Person JSON-LD: professional focus first, then technologies from experience and projects.
     knowsAbout: [
       'Forward Deployed Engineering',
       'Systems integration',
@@ -19,7 +19,6 @@ export default defineAppConfig({
       'Terraform',
       'Retrieval-Augmented Generation',
       'Model Context Protocol',
-      'Backend development',
       'Node.js',
       'PostgreSQL',
       'Go',

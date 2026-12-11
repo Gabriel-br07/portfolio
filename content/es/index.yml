@@ -40,14 +40,14 @@ experience:
         color: "#0e7490"
         colorDark: "#22d3ee"
     - slug: "dwcorp"
-      position: "Full-Stack Software Developer en"
+      position: "Desarrollador backend/full stack en"
       date: "feb. 2025 — jul. 2026"
-      summary: "Soluciones de software en integraciones empresariales, pagos, autenticación, rendimiento y flujos de comunicación con IA, entregadas con pruebas, CI/CD y observabilidad."
+      summary: "Fábrica de software con entregas full stack para clientes: backend, front-end, integraciones, pruebas y CI/CD, con validación en producción tras el despliegue."
       highlights:
-        - "Servidor MCP y adaptador de mensajería con NATS que conectan agentes de IA a Telegram y WhatsApp"
-        - "Autenticación rediseñada, con cerca de 70% menos errores HTTP 401 recurrentes"
-        - "Caché Redis: tiempos de respuesta de las rutas cacheadas 20–35% menores"
-      stack: ["Python", "Django", "Go", "Vue", "React", "C#", "Redis", "Stripe", "NATS", "MCP"]
+        - "Autenticación rediseñada, eliminando errores 401 en casos límite"
+        - "Pagos con Stripe de extremo a extremo con Django REST Framework"
+        - "Caché Redis: latencia de las rutas cacheadas menor en torno al 20–35%"
+      stack: ["Python", "Django", "Go", "Vue", "React", "Redis"]
       company:
         name: "DW Corp"
         logo: "/logos/DW-Corp-logo.svg"

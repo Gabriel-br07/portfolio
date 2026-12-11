@@ -58,8 +58,8 @@ usePageJsonLd(`experience-${slug.value}-jsonld`, () => {
     {
       '@type': 'Role',
       '@id': `${url}#role`,
-      // `position` keeps a trailing "at/na/en" for llms.txt; the role name must not.
-      'roleName': data.value?.item.position.replace(/\s+(at|na|en)$/i, ''),
+      // `position` keeps a trailing "at/na/no/en" for llms.txt; the role name must not.
+      'roleName': data.value?.item.position.replace(/\s+(at|na|no|en)$/i, ''),
       // The content only has a display string for the period, so no ISO start/end dates are invented here.
       'description': data.value?.item.summary,
       'memberOf': { '@type': 'Organization', 'name': company?.name, 'url': company?.url }
