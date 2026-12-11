@@ -103,8 +103,8 @@
   "seo": {
     "siteTitle": "Portafolio Gabriel Faria",
     "titleWithPage": "{title} — Portafolio Gabriel Faria",
-    "jobTitle": "Ingeniero de Software Backend",
-    "personDescription": "Ingeniero de software backend con Python y TypeScript, trabajando en integraciones bancarias, sistemas multi-tenant, pipelines de datos y RAG.",
+    "jobTitle": "Ingeniero de Software Forward Deployed",
+    "personDescription": "Ingeniero de software Forward Deployed con Python, TypeScript y GCP en integración de sistemas, flujos bancarios y de pago e IA aplicada.",
     "ogImageAlt": "Gabriel Faria, {jobTitle}"
   },
   "home": {
@@ -169,7 +169,7 @@
   },
   "resume": {
     "title": "Currículum",
-    "description": "Currículum de Gabriel Faria, ingeniero de software backend: resumen, experiencia, proyectos, habilidades y contactos.",
+    "description": "Currículum de Gabriel Faria, ingeniero de software Forward Deployed: resumen, experiencia, proyectos, habilidades y contactos.",
     "summary": "Resumen",
     "experience": "Experiencia",
     "projects": "Proyectos",

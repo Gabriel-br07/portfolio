@@ -1,30 +1,22 @@
 title: About Me
-description: "Background of Gabriel Faria, Backend Software Engineer: Python and TypeScript services, banking integrations, multi-tenant data isolation and data pipelines."
+description: "Gabriel Faria, Forward Deployed Software Engineer: customer discovery, systems integration, cloud infrastructure and applied AI with Python and TypeScript."
 content: |
-  Hi, I'm a Backend Software Engineer focused on building reliable services that solve real problems and deliver measurable value to users and teams.
+  Hi, I'm a customer-facing Software Engineer focused on Forward Deployed Engineering: I turn business requirements into production software, working next to the people who use it.
 
-  ## What I work on
+  ## What I do
 
-  - Banking integrations with idempotent execution and a transactional outbox at [Oby Capital](/experience/oby)
-  - Multi-tenant data isolation in PostgreSQL with Row Level Security, at [Oby Capital](/experience/oby)
-  - ETL pipeline for Brazilian stock market (B3) data with Prefect, in my [projects](/projects)
-  - RAG system for Brazilian criminal law research, a team final-year project, in my [projects](/projects)
-  - Authentication work at [DW Corp](/experience/dwcorp) and on Curupira, an OAuth2/OIDC identity provider (team project)
-
-  I focus on the back end: services, integrations and data pipelines, mainly in Python and TypeScript. My approach is pragmatic: understand the problem deeply, align on outcomes, and ship maintainable solutions that scale with the product.
-
-  My philosophy is rooted in problem-solving and value delivery. I start by clarifying the user’s needs and the business context, then iterate quickly with tight feedback loops. I care about clean architecture, performance, and developer experience because great products are not only usable, but also easy to evolve.
-
-  ## What Drives Me
-
-  I'm motivated by the act of creation and a constant pursuit of learning. I like taking ideas from “concept” to “working product,” validating assumptions early, and improving through real usage and feedback. I’m especially energized by projects where I can combine engineering discipline with product thinking to make the experience simpler, faster, and more reliable.
+  - Customer discovery, demos and feedback, from the first requirement to continuous improvement
+  - Enterprise, banking and payment integrations at [Oby Capital](/experience/oby) and [DW Corp](/experience/dwcorp)
+  - Event-driven and asynchronous systems: transactional outbox, webhooks, background jobs and retries
+  - Cloud infrastructure on Google Cloud with Terraform, with attention to production reliability
+  - Applied AI: Retrieval-Augmented Generation, Model Context Protocol and AI agent integrations, including a RAG system in my [projects](/projects)
 
   ## How I Work
 
-  I value clarity and collaboration. I communicate progress, document decisions when they matter, and build in a way that makes the next change easier not harder. Whether I’m working independently or with a team, I aim to be someone who reduces ambiguity, takes ownership, and delivers consistently.
+  I start with the business problem, design the solution with the people who need it, ship it and keep improving it from real usage. I communicate progress, document decisions that matter and build so the next change is easier.
 
-  ## Beyond the Screen
+  ## What I'm Looking At
 
-  When I'm not building products, I explore new technologies, experiment with side projects, and study design and engineering principles to sharpen my craft. I enjoy learning from real world systems what worked, what didn’t, and why.
+  Forward Deployed Engineering, distributed systems, applied AI and cloud infrastructure.
 
-  Thanks for stopping by. Feel free to browse my [projects](/projects) or [book a call](https://cal.com/gabriel-faria07) or reach me on [LinkedIn](https://www.linkedin.com/in/faria0703) if you'd like to collaborate!
+  Feel free to browse my [projects](/projects), [book a call](https://cal.com/gabriel-faria07) or reach me on [LinkedIn](https://www.linkedin.com/in/faria0703).

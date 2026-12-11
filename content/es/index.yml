@@ -1,9 +1,9 @@
 seo:
-  title: "Ingeniero de Software Backend"
-  description: "Portafolio de Gabriel Faria: backend con Python y TypeScript en integraciones bancarias con idempotencia, PostgreSQL multi-tenant, pipelines de datos y RAG."
+  title: "Ingeniero de Software Forward Deployed"
+  description: "Gabriel Faria convierte necesidades de negocio en software en producción: integraciones empresariales y bancarias, automatización e IA con Python y GCP."
 
 title: "Hola, soy Gabriel Faria"
-description: "Soy un desarrollador dedicado a crear experiencias digitales significativas que equilibran fiabilidad y usabilidad. Me gusta resolver problemas con un diseño cuidadoso y código limpio."
+description: "Convierto problemas de negocio en software en producción: integraciones empresariales y bancarias, automatización de procesos e IA aplicada, junto a quien lo usa."
 
 hero:
   links:
@@ -17,22 +17,22 @@ hero:
 about:
   title: "Sobre mí"
   description: |
-    Soy un desarrollador con un fuerte interés en crear software fiable, intuitivo y alineado con las necesidades de usuarios y equipos.
-    A lo largo de mi trabajo he colaborado estrechamente con otras personas para entregar soluciones que destacan la comunicación clara, el diseño cuidadoso y el código mantenible.
-    Mi enfoque se basa en resolver problemas de forma práctica, aprender de forma continua y construir productos que funcionen bien en el mundo real.
+    Soy un ingeniero de software cercano al cliente: traduzco requisitos de negocio en software en producción, integraciones y flujos automatizados.
+    Trabajo en todo el ciclo de entrega, desde el descubrimiento con el cliente y el diseño del sistema hasta el despliegue y la mejora continua.
+    Me centro en Python, TypeScript e infraestructura en la nube, con IA aplicada mediante RAG, MCP e integraciones con agentes.
 
 experience:
   title: "Experiencia laboral"
   items:
     - slug: "oby"
-      position: "Desarrollador de software en"
+      position: "Full-Stack Software Engineer en"
       date: "jul. 2026 — actualidad"
-      summary: "ERP financiero en la nube para la gestión de cuentas por cobrar educativas, ya en producción. Trabajé en integraciones bancarias, procesamiento asíncrono confiable y aislamiento de datos multi-tenant."
+      summary: "ERP FinTech en producción para titulización de cuentas por cobrar. Trabajo directamente con clientes y entrego de extremo a extremo: requisitos, diseño, integraciones bancarias, nube y despliegue."
       highlights:
-        - "Integraciones bancarias con ejecución idempotente y outbox transaccional"
-        - "Verificación de pagos por webhook con información bancaria confirmada"
-        - "Motor de validación de carteras con 56 códigos de reglas de negocio"
-      stack: ["Node.js", "TypeScript", "Python", "PostgreSQL", "Next.js", "GCP"]
+        - "Motor de validación con 56 códigos de negocio: la revisión manual pasó a ser por excepción"
+        - "Flujos asíncronos de boletos y verificación de pagos mediante APIs bancarias externas"
+        - "Outbox transaccional, webhooks, jobs y reintentos que evitan el procesamiento duplicado"
+      stack: ["Python", "TypeScript", "Node.js", "Next.js", "PostgreSQL", "Supabase", "GCP", "Terraform", "Socket.IO"]
       company:
         name: "Oby Capital"
         logo: "/logos/oby-capital-logo.webp"
@@ -41,7 +41,7 @@ experience:
         colorDark: "#22d3ee"
     - slug: "dwcorp"
       position: "Desarrollador backend/full stack en"
-      date: "jul. 2025 — jul. 2026"
+      date: "feb. 2025 — jul. 2026"
       summary: "Fábrica de software con entregas full stack para clientes: backend, front-end, integraciones, pruebas y CI/CD, con validación en producción tras el despliegue."
       highlights:
         - "Autenticación rediseñada, eliminando errores 401 en casos límite"
@@ -55,13 +55,13 @@ experience:
         color: "#27272a"
         colorDark: "#e4e4e7"
     - slug: "serpro"
-      position: "Pasante en"
-      date: "may. 2024 — jul. 2025"
-      summary: "Primer contacto profesional: portales low-code, dashboards y el vínculo entre quien pide y quien desarrolla."
+      position: "Pasante de TI en"
+      date: "may. 2024 — feb. 2025"
+      summary: "Iniciativas de negocio y tecnología en un gran entorno federal de TI: levantamiento de requisitos con stakeholders y traducción de necesidades en soluciones."
       highlights:
-        - "Dashboards en Power BI y modelos en Excel para validar datos"
-        - "Requisitos traducidos en especificaciones funcionales junto a PMs y desarrolladores"
-        - "Planificación de chatbots con flujos de diálogo para municipios"
+        - "Sesiones de requisitos con áreas de negocio, convertidas en especificaciones funcionales"
+        - "Portales web low-code para agilizar flujos internos"
+        - "Dashboards en Power BI y modelos en Excel para KPIs y validación de datos"
       stack: ["Power BI", "Excel", "Low-code"]
       company:
         name: "Serpro"

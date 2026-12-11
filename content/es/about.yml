@@ -1,30 +1,22 @@
 title: Sobre mí
-description: "Trayectoria de Gabriel Faria, ingeniero backend: servicios en Python y TypeScript, integraciones bancarias, aislamiento multi-tenant y pipelines de datos."
+description: "Gabriel Faria, ingeniero de software Forward Deployed: descubrimiento con el cliente, integración de sistemas, nube e IA aplicada con Python y TypeScript."
 content: |
-  Hola, soy ingeniero de software backend enfocado en servicios fiables que resuelven problemas reales y aportan valor medible a usuarios y equipos.
+  Hola, soy un ingeniero de software cercano al cliente, enfocado en Forward Deployed Engineering: convierto requisitos de negocio en software en producción, trabajando junto a quien lo usa.
 
-  ## En qué trabajo
+  ## Qué hago
 
-  - Integraciones bancarias con ejecución idempotente y outbox transaccional en [Oby Capital](/es/experience/oby)
-  - Aislamiento de datos multi-tenant en PostgreSQL con Row Level Security, en [Oby Capital](/es/experience/oby)
-  - Pipeline ETL de datos del mercado bursátil brasileño (B3) con Prefect, en [proyectos](/es/projects)
-  - Sistema RAG para investigación en derecho penal brasileño, proyecto final de carrera en equipo, en [proyectos](/es/projects)
-  - Trabajo de autenticación en [DW Corp](/es/experience/dwcorp) y en Curupira, proveedor de identidad OAuth2/OIDC (proyecto en equipo)
-
-  Me centro en el back-end: servicios, integraciones y pipelines de datos, sobre todo con Python y TypeScript. Mi enfoque es pragmático: entender el problema a fondo, alinear resultados y entregar soluciones mantenibles que escalan con el producto.
-
-  Mi filosofía se basa en resolver problemas y entregar valor. Empiezo aclarando las necesidades del usuario y el contexto del negocio, luego itero con retroalimentación rápida. Me importan la arquitectura limpia, el rendimiento y la experiencia del desarrollador, porque los grandes productos no solo son usables, sino también fáciles de evolucionar.
-
-  ## Qué me impulsa
-
-  Me motiva crear y aprender sin parar. Me gusta llevar ideas del “concepto” al “producto funcionando”, validar supuestos pronto y mejorar con uso y feedback reales. Me entusiasman especialmente los proyectos donde puedo combinar disciplina de ingeniería con visión de producto para hacer la experiencia más simple, rápida y fiable.
+  - Descubrimiento con el cliente, demostraciones y feedback, desde el primer requisito hasta la mejora continua
+  - Integraciones empresariales, bancarias y de pago en [Oby Capital](/es/experience/oby) y [DW Corp](/es/experience/dwcorp)
+  - Sistemas asíncronos y orientados a eventos: outbox transaccional, webhooks, jobs y reintentos
+  - Infraestructura en Google Cloud con Terraform, con atención a la fiabilidad en producción
+  - IA aplicada: Retrieval-Augmented Generation, Model Context Protocol e integraciones con agentes, incluido un sistema RAG en mis [proyectos](/es/projects)
 
   ## Cómo trabajo
 
-  Valoro la claridad y la colaboración. Comunico el avance, documento decisiones cuando importa y construyo de forma que el siguiente cambio sea más fácil, no más difícil. Trabajando solo o en equipo, busco reducir la ambigüedad, asumir responsabilidad y entregar con constancia.
+  Empiezo por el problema de negocio, diseño la solución con quien la necesita, la entrego y sigo mejorándola con el uso real. Comunico el avance, documento las decisiones que importan y construyo para que el siguiente cambio sea más fácil.
 
-  ## Más allá de la pantalla
+  ## Qué me interesa
 
-  Cuando no estoy construyendo productos, exploro nuevas tecnologías, experimento con proyectos paralelos y estudio diseño e ingeniería para afinar mi oficio. Aprendo de sistemas reales qué funcionó, qué no y por qué.
+  Forward Deployed Engineering, sistemas distribuidos, IA aplicada e infraestructura en la nube.
 
-  Gracias por pasarte. Echa un vistazo a mis [proyectos](/es/projects) o [agenda una llamada](https://cal.com/gabriel-faria07) o escríbeme por [LinkedIn](https://www.linkedin.com/in/faria0703) si te gustaría colaborar.
+  Echa un vistazo a mis [proyectos](/es/projects), [agenda una llamada](https://cal.com/gabriel-faria07) o escríbeme por [LinkedIn](https://www.linkedin.com/in/faria0703).

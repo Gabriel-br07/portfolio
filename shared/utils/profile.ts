@@ -20,7 +20,7 @@ export const PROFILE_LINKS = {
 } as const
 
 /** Human-maintained date of the factual profile (`/ai-info`), used as `dateModified`. Bump it when the facts change. */
-export const PROFILE_UPDATED_AT = '2026-11-27'
+export const PROFILE_UPDATED_AT = '2026-12-11'
 
 /** Official profiles of the same person, for Person.sameAs (verifiable, all link to or are linked from this site). */
 export const SAME_AS: readonly string[] = [PROFILE_LINKS.linkedin, PROFILE_LINKS.github, PROFILE_LINKS.arandu]
