@@ -31,7 +31,7 @@ const autoScrollPlugin = AutoScroll({
   direction: 'forward',
   speed: 1.25,
   startDelay: 0,
-  playOnInit: true,
+  playOnInit: false,
   stopOnMouseEnter: false,
   stopOnInteraction: false,
   stopOnFocusIn: false
@@ -40,6 +40,15 @@ const autoScrollPlugin = AutoScroll({
 const emblaPlugins = [autoScrollPlugin]
 
 const [emblaRef, emblaApi] = useEmblaCarousel(emblaOptions, emblaPlugins)
+
+// The scroll is a requestAnimationFrame loop, so it only runs while the carousel is on screen.
+const isOnScreen = useElementVisibility(emblaRef)
+
+function syncAutoScroll(embla: EmblaCarouselType) {
+  const autoScroll = embla.plugins()?.autoScroll
+  if (isOnScreen.value) autoScroll?.play()
+  else autoScroll?.stop()
+}
 
 watch(
   emblaApi,
@@ -51,19 +60,19 @@ watch(
       console.log('[TechCarousel] embla ready')
     }
 
-    const handleReInit = (embla: EmblaCarouselType) => {
-      embla.plugins()?.autoScroll?.play()
-    }
-
-    api.on('reInit', handleReInit)
+    api.on('reInit', syncAutoScroll)
     onCleanup(() => {
-      api.off('reInit', handleReInit)
+      api.off('reInit', syncAutoScroll)
     })
 
-    api.plugins()?.autoScroll?.play()
+    syncAutoScroll(api)
   },
   { immediate: true }
 )
+
+watch(isOnScreen, () => {
+  if (emblaApi.value) syncAutoScroll(emblaApi.value)
+})
 
 const hoveredSlideKey = ref<string | null>(null)
 

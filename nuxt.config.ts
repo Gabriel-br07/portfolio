@@ -64,6 +64,45 @@ const projectSlugs = (() => {
 })()
 const projectRoutes = ['', '/pt', '/es'].flatMap(prefix => projectSlugs.map(slug => `${prefix}/projects/${slug}`))
 
+// Report-only until a Vercel preview shows no violations. `'unsafe-inline'` covers the color-mode and Nuxt payload
+// scripts and NuxtImg's `onerror` (static HTML cannot carry nonces); `'wasm-unsafe-eval'` and `blob:` workers are for
+// the SQLite that Nuxt Content runs on client-side navigation.
+const CONTENT_SECURITY_POLICY = [
+  'default-src \'self\'',
+  'base-uri \'self\'',
+  'object-src \'none\'',
+  'frame-ancestors \'none\'',
+  'form-action \'self\'',
+  'script-src \'self\' \'unsafe-inline\' \'wasm-unsafe-eval\' https://www.googletagmanager.com',
+  'style-src \'self\' \'unsafe-inline\'',
+  'font-src \'self\' data:',
+  'worker-src \'self\' blob:',
+  'img-src \'self\' data: blob: https://dwcorp.com.br https://buckets.dwcorp.com.br https://*.google-analytics.com https://*.googletagmanager.com',
+  'connect-src \'self\' https://api.web3forms.com https://*.google-analytics.com https://*.analytics.google.com https://*.googletagmanager.com'
+].join('; ')
+
+// Vercel routing rules. `continue: true` keeps ISR and the SSR fallback routing; a `/**` routeRule would not.
+const VERCEL_HEADER_ROUTES = [
+  {
+    src: '/(.*)',
+    headers: {
+      'X-Content-Type-Options': 'nosniff',
+      'Referrer-Policy': 'strict-origin-when-cross-origin',
+      'X-Frame-Options': 'DENY',
+      'Permissions-Policy': 'camera=(), microphone=(), geolocation=()',
+      'Content-Security-Policy-Report-Only': CONTENT_SECURITY_POLICY
+    },
+    continue: true
+  },
+  // Files from public/ have no hash in their names, so a week and no `immutable`. Matched by extension because
+  // /books and /projects are also pages.
+  {
+    src: '/((?!_nuxt/).*)\\.(svg|webp|avif|jpg|jpeg|png|ico)',
+    headers: { 'Cache-Control': 'public, max-age=604800, stale-while-revalidate=86400' },
+    continue: true
+  }
+]
+
 export default defineNuxtConfig({
   modules: [
     '@nuxt/eslint',
@@ -146,6 +185,7 @@ export default defineNuxtConfig({
   compatibilityDate: '2024-11-01',
 
   nitro: {
+    vercel: { config: { routes: VERCEL_HEADER_ROUTES } },
     prerender: {
       routes: [
         '/',
@@ -220,7 +260,9 @@ export default defineNuxtConfig({
 
   // Article covers are hotlinked from Arandu (see app/components/blog/BlogArticleCard.vue).
   image: {
-    domains: ['dwcorp.com.br']
+    domains: ['dwcorp.com.br', 'buckets.dwcorp.com.br'],
+    // Vercel's optimizer defaults to q=100, which can outweigh the source file.
+    quality: 80
   },
 
   // `/speaking*` and `/livros*` are 308 redirects (see routeRules), never canonical URLs.

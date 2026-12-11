@@ -1,4 +1,6 @@
 <script setup lang="ts">
+import { en, es, pt_br as ptBr } from '@nuxt/ui/locale'
+
 const colorMode = useColorMode()
 const { t, locale } = useI18n()
 const localePath = useLocalePath()
@@ -7,6 +9,9 @@ const i18nHead = useLocaleHead()
 const appConfig = useAppConfig()
 const { mounted: mascotsMounted } = useMascotLayer()
 const { public: { siteUrl } } = useRuntimeConfig()
+
+// Language of Nuxt UI's own strings (close buttons, select placeholders and so on).
+const uiLocale = computed(() => ({ en, es, pt: ptBr })[locale.value])
 
 const color = computed(() => colorMode.value === 'dark' ? '#020618' : 'white')
 
@@ -88,7 +93,7 @@ useSeoMeta({
 </script>
 
 <template>
-  <UApp>
+  <UApp :locale="uiLocale">
     <AppSkipLink />
 
     <BackgroundSiteParticlesBackground />

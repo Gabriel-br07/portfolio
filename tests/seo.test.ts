@@ -390,6 +390,16 @@ suite('share images', () => {
     for (const url of cases) check(url, `og-${new URL(url).pathname.split('/').pop()}.png`)
   })
 
+  it('uses the image of its own slug on every project page, also in its JSON-LD', () => {
+    const projects = built ? expectedUrls().filter(u => /\/projects\/[^/]+$/.test(u)) : []
+    expect(projects.length).toBeGreaterThan(0)
+    for (const url of projects) {
+      const image = `og-project-${url.split('/').pop()}.png`
+      check(url, image)
+      expect(htmlFor(url), url).toContain(`"primaryImageOfPage":{"@type":"ImageObject","url":"${SITE}/images/seo/${image}"`)
+    }
+  })
+
   it('declares the image in the case JSON-LD', () => {
     for (const url of cases) {
       const html = htmlFor(url)

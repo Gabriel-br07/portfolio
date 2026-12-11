@@ -12,7 +12,7 @@ Domínio canônico: `https://gabrielfaria.dev.br` (`PRODUCTION_SITE_URL` em `nux
 | canonical | `useLocaleHead()` (`baseUrl` = site URL), sem barra final | `i18n.baseUrl` |
 | `og:*` / `twitter:*` / `og:locale` | `usePageSeo()` (`app/composables/usePageSeo.ts`); mapa `OG_LOCALES` | chaves `seo*` em `i18n/locales/*.json` |
 | robots.txt | `@nuxtjs/robots` (rota dinâmica, não há arquivo em `public/`) | `site.indexable` |
-| JSON-LD | `app/app.vue` (Person + WebSite por idioma), `projects.vue`, `blog/index.vue`, `experience/[slug].vue` (WebPage + Role + BreadcrumbList, ligados à Person) | |
+| JSON-LD | `app/app.vue` (Person + WebSite por idioma), `projects/index.vue`, `projects/[slug].vue`, `blog/index.vue`, `experience/[slug].vue` (WebPage + Role + BreadcrumbList, ligados à Person) | |
 
 Não existe `lastmod`, `priority` nem `changefreq`: o conteúdo não tem uma data real de alteração e o Google ignora os dois últimos. Se uma coleção ganhar um campo `updatedAt`, informe-o em `sitemap.sources`.
 
@@ -22,13 +22,13 @@ Um único nome em título, H1, JSON-LD (`Person.name`, sem `alternateName`), tex
 
 ## Imagens de compartilhamento
 
-Cartões 1200×630 PNG em `public/images/seo/`: `og-home.png` (site inteiro) e `og-<slug>.png` (um por case de `content/experience/`). São gerados por `scripts/generate-og-images.mts` a partir do `content/index.yml` (cargo, logo, `colorDark`) e do título de cada case, e **commitados**; o build não precisa de navegador.
+Cartões 1200×630 PNG em `public/images/seo/`: `og-home.png` (site inteiro), `og-<slug>.png` (um por case de `content/experience/`) e `og-project-<slug>.png` (um por projeto de `content/projects/`). São gerados por `scripts/generate-og-images.mts` a partir do `content/index.yml` (cargo, logo, `colorDark`) e dos títulos em inglês de cases e projetos, e **commitados**; o build não precisa de navegador.
 
 ```bash
 CHROME_PATH=/usr/bin/brave-browser pnpm generate:og   # precisa de internet (fonte Public Sans) e de um Chromium
 ```
 
-Rode de novo quando mudar o nome, o cargo, uma cor, um logo ou o título de um case, e **ao criar um case novo** (o cartão usa o slug). O script falha se algum PNG não tiver 1200×630 ou passar de 300 KB; `tests/seo-images.test.ts` confere isso no CI. Logos sem variante escura (`DARK_LOGO_VARIANTS` em `app/utils/experienceLogos.ts`) vão sobre um selo claro.
+Rode de novo quando mudar o nome, o cargo, uma cor, um logo ou o título de um case ou projeto, e **ao criar um case ou projeto novo** (o cartão usa o slug). O script falha se algum PNG não tiver 1200×630 ou passar de 300 KB; `tests/seo-images.test.ts` confere isso no CI. Logos sem variante escura (`DARK_LOGO_VARIANTS` em `app/utils/experienceLogos.ts`) vão sobre um selo claro.
 
 ## Rotas e idiomas
 

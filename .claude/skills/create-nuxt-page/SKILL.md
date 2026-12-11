@@ -28,7 +28,7 @@ Create or refactor a page in this Nuxt 4 app using idiomatic SSR-safe patterns.
    - page orchestration in the page
    - reusable logic in composables
    - presentation in components
-7. Add explicit UI states: loading, error, empty, success. Throw `createError({ statusCode: 404, fatal: true })` when content is missing (see `projects.vue`).
+7. Add explicit UI states: loading, error, empty, success. Throw `createError({ statusCode: 404, fatal: true })` when content is missing (see `projects/[slug].vue`).
 8. Use `useI18n()` `t('...')` for any literal copy; semantic, accessible markup.
 9. Avoid browser-only APIs unless properly guarded for client execution.
 10. If the page needs backend support, prefer `server/api` or `server/routes`.

@@ -30,7 +30,6 @@
     "@nuxtjs/i18n": "^10.2.4",
     "@nuxtjs/robots": "^6.1.1",
     "@nuxtjs/sitemap": "^8.2.1",
-    "@selemondev/svgl-vue": "^2.0.5",
     "@vercel/speed-insights": "^2.0.0",
     "@vueuse/nuxt": "^14.1.0",
     "better-sqlite3": "^12.5.0",
