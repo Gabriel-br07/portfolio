@@ -1,9 +1,9 @@
 seo:
-  title: "Backend Software Engineer"
-  description: "Portfolio of Gabriel Faria: Python and TypeScript backend work on banking integrations with idempotency, multi-tenant PostgreSQL, data pipelines and RAG."
+  title: "Forward Deployed Software Engineer"
+  description: "Gabriel Faria turns business needs into production software: enterprise and banking integrations, automation and applied AI with Python, TypeScript and GCP."
 
 title: "Hello, I'm Gabriel Faria"
-description: "I’m a developer dedicated to building meaningful digital experiences that balance reliability and usability. I enjoy solving problems with thoughtful design and clean code."
+description: "I turn business problems into production software: enterprise and banking integrations, workflow automation and applied AI, working directly with the people who use it."
 
 hero:
   links:
@@ -17,22 +17,22 @@ hero:
 about:
   title: "About Me"
   description: |
-    I am a developer with a strong interest in creating software that is dependable, intuitive, and aligned with the needs of users and teams.
-    Over the course of my work, I have collaborated closely with others to deliver solutions that emphasize clear communication, thoughtful design, and maintainable code.
-    My approach is grounded in practical problem-solving, continuous learning, and a focus on building products that work smoothly in the real world.
+    I am a customer-facing software engineer: I translate business requirements into production software, integrations and automated workflows.
+    I work across the whole delivery lifecycle, from customer discovery and system design to deployment and continuous improvement.
+    My focus is Python, TypeScript and cloud infrastructure, with applied AI through RAG, MCP and agent integrations.
 
 experience:
   title: "Work Experience"
   items:
     - slug: "oby"
-      position: "Software Developer at"
+      position: "Full-Stack Software Engineer at"
       date: "Jul 2026 − Present"
-      summary: "Cloud financial ERP for educational receivables management, already in production. I worked on banking integrations, reliable asynchronous processing and multi-tenant data isolation."
+      summary: "Production FinTech ERP for receivables securitization. I work directly with customers and own delivery end to end: requirements, design, banking integrations, cloud infrastructure and deployment."
       highlights:
-        - "Banking integrations with idempotent execution and a transactional outbox"
-        - "Webhook-driven payment verification based on confirmed banking information"
-        - "Rule-based portfolio validation engine with 56 business validation codes"
-      stack: ["Node.js", "TypeScript", "Python", "PostgreSQL", "Next.js", "GCP"]
+        - "Receivables validation engine with 56 business codes, replacing manual checks with exception-based review"
+        - "Asynchronous bank-slip and payment verification workflows through external banking APIs"
+        - "Transactional outbox, webhooks, background jobs and retries that prevent duplicate processing"
+      stack: ["Python", "TypeScript", "Node.js", "Next.js", "PostgreSQL", "Supabase", "GCP", "Terraform", "Socket.IO"]
       company:
         name: "Oby Capital"
         logo: "/logos/oby-capital-logo.webp"
@@ -40,14 +40,14 @@ experience:
         color: "#0e7490"
         colorDark: "#22d3ee"
     - slug: "dwcorp"
-      position: "Backend / Full Stack Developer at"
-      date: "Jul 2025 − Jul 2026"
-      summary: "Software factory delivering full stack features for clients: backend, front-end, integrations, tests and CI/CD, with post-deploy validation in production."
+      position: "Full-Stack Software Developer at"
+      date: "Feb 2025 − Jul 2026"
+      summary: "Software solutions across enterprise integrations, payments, authentication, performance and AI-enabled communication workflows, delivered with tests, CI/CD and observability."
       highlights:
-        - "Redesigned authentication, eliminating edge-case 401 errors"
-        - "End-to-end Stripe payments with Django REST Framework"
-        - "Redis cache: latency of cached routes lower by roughly 20–35%"
-      stack: ["Python", "Django", "Go", "Vue", "React", "Redis"]
+        - "MCP server and NATS messaging adapter connecting AI agents to Telegram and WhatsApp"
+        - "Redesigned authentication, cutting recurring HTTP 401 errors by about 70%"
+        - "Redis caching: response times on cached API routes 20–35% lower"
+      stack: ["Python", "Django", "Go", "Vue", "React", "C#", "Redis", "Stripe", "NATS", "MCP"]
       company:
         name: "DW Corp"
         logo: "/logos/DW-Corp-logo.svg"
@@ -55,13 +55,13 @@ experience:
         color: "#27272a"
         colorDark: "#e4e4e7"
     - slug: "serpro"
-      position: "Intern at"
-      date: "May 2024 − Jul 2025"
-      summary: "First professional experience: low-code portals, dashboards and the link between the people who ask and the people who build."
+      position: "IT Intern at"
+      date: "May 2024 − Feb 2025"
+      summary: "Business and technology initiatives in a large federal IT environment: gathering requirements with stakeholders and turning operational needs into working solutions."
       highlights:
-        - "Power BI dashboards and Excel models to validate data"
-        - "Requirements translated into functional specifications with PMs and developers"
-        - "Planning of dialogue-flow chatbots for municipalities"
+        - "Requirements sessions with business stakeholders, turned into functional specifications"
+        - "Low-code web portals to streamline internal workflows"
+        - "Power BI dashboards and Excel models for KPI visibility and data validation"
       stack: ["Power BI", "Excel", "Low-code"]
       company:
         name: "Serpro"

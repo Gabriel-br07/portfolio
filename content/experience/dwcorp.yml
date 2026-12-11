@@ -1,10 +1,14 @@
 slug: "dwcorp"
-title: "Backend / Full Stack Developer at DW Corp"
-description: "Backend / Full Stack Developer at DW Corp: secure authentication, Stripe payments, Redis caching, CI/CD with Playwright and microservices."
+title: "Full-Stack Software Developer at DW Corp"
+description: "Full-Stack Software Developer at DW Corp: AI agent integrations with MCP, Stripe payments, secure authentication, Redis caching, observability and CI/CD."
 themes:
+  - title: "Applied AI and systems integration"
+    paragraphs:
+      - "I built an event-driven messaging adapter using Hexagonal Architecture, integrating the Telegram and WhatsApp APIs through NATS-based messaging."
+      - "I extended the integration into an MCP server, enabling AI agents to interact with external communication channels."
   - title: "Authentication and security"
     paragraphs:
-      - "I redesigned token validation and persistence in Python services, eliminating edge-case 401 errors and making user sessions more reliable."
+      - "I redesigned token validation and persistence in Python services, reducing recurring HTTP 401 errors by about 70%."
       - "I applied OWASP-aligned patterns: access and refresh JWTs, claim and expiry validation, and email verification for sensitive actions."
   - title: "Payments and business rules"
     paragraphs:
@@ -13,9 +17,12 @@ themes:
   - title: "Performance"
     paragraphs:
       - "I introduced Redis caching middleware for repeated queries; in read-heavy scenarios, latency on cached routes dropped by roughly 20–35%."
+  - title: "Observability"
+    paragraphs:
+      - "I implemented request, event and token traceability, reducing production debugging and incident investigation time by about 30%."
   - title: "Quality and CI/CD"
     paragraphs:
-      - "I set up continuous integration on GitHub Actions with unit tests, a Playwright E2E suite and lint and formatting rules, reducing regressions before merge."
+      - "I set up continuous integration on GitHub Actions with unit tests, a Playwright E2E suite and lint and formatting rules, helping reduce pre-merge regressions by about 35%."
   - title: "Front-end"
     paragraphs:
       - "I delivered interface improvements in Vue.js and React, stabilizing usage flows and the integration with the APIs."

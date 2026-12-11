@@ -1,9 +1,9 @@
 seo:
-  title: "Engenheiro de Software Backend"
-  description: "Portfólio de Gabriel Faria: backend com Python e TypeScript em integrações bancárias com idempotência, PostgreSQL multi-tenant, pipelines de dados e RAG."
+  title: "Engenheiro de Software Forward Deployed"
+  description: "Gabriel Faria transforma necessidades de negócio em software em produção: integrações corporativas e bancárias, automação e IA com Python, TypeScript e GCP."
 
 title: "Olá, eu sou Gabriel Faria"
-description: "Sou um desenvolvedor dedicado a criar experiências digitais que equilibram confiabilidade e usabilidade. Gosto de resolver problemas com design cuidadoso e código limpo."
+description: "Transformo problemas de negócio em software em produção: integrações corporativas e bancárias, automação de processos e IA aplicada, junto de quem usa."
 
 hero:
   links:
@@ -17,22 +17,22 @@ hero:
 about:
   title: "Sobre mim"
   description: |
-    Sou um desenvolvedor com forte interesse em criar software confiável, intuitivo e alinhado às necessidades de usuários e equipes.
-    Ao longo do meu trabalho, colaborei de perto com outras pessoas para entregar soluções que valorizam comunicação clara, design cuidadoso e código sustentável.
-    Minha abordagem é baseada em resolução prática de problemas, aprendizado contínuo e foco em produtos que funcionam bem no mundo real.
+    Sou um engenheiro de software próximo do cliente: traduzo requisitos de negócio em software em produção, integrações e fluxos automatizados.
+    Atuo em todo o ciclo de entrega, da descoberta com o cliente e do desenho do sistema até o deploy e a melhoria contínua.
+    Meu foco é Python, TypeScript e infraestrutura em nuvem, com IA aplicada por meio de RAG, MCP e integrações com agentes.
 
 experience:
   title: "Experiência profissional"
   items:
     - slug: "oby"
-      position: "Desenvolvedor de software na"
+      position: "Full-Stack Software Engineer na"
       date: "jul. 2026 — atual"
-      summary: "ERP financeiro em nuvem para gestão de recebíveis educacionais, já em produção. Atuei em integrações bancárias, processamento assíncrono confiável e isolamento de dados multi-tenant."
+      summary: "ERP FinTech em produção para securitização de recebíveis. Trabalho direto com clientes e entrego de ponta a ponta: requisitos, desenho, integrações bancárias, infraestrutura em nuvem e deploy."
       highlights:
-        - "Integrações bancárias com execução idempotente e outbox transacional"
-        - "Verificação de pagamentos por webhook usando informação bancária confirmada"
-        - "Motor de validação de carteiras com 56 códigos de regra de negócio"
-      stack: ["Node.js", "TypeScript", "Python", "PostgreSQL", "Next.js", "GCP"]
+        - "Motor de validação com 56 códigos de negócio: conferência manual virou revisão por exceção"
+        - "Fluxos assíncronos de boletos e verificação de pagamentos por APIs bancárias externas"
+        - "Outbox transacional, webhooks, jobs e retentativas que evitam processamento duplicado"
+      stack: ["Python", "TypeScript", "Node.js", "Next.js", "PostgreSQL", "Supabase", "GCP", "Terraform", "Socket.IO"]
       company:
         name: "Oby Capital"
         logo: "/logos/oby-capital-logo.webp"
@@ -40,14 +40,14 @@ experience:
         color: "#0e7490"
         colorDark: "#22d3ee"
     - slug: "dwcorp"
-      position: "Desenvolvedor backend/full stack na"
-      date: "jul. 2025 — jul. 2026"
-      summary: "Fábrica de software com entregas full stack para clientes: backend, front-end, integrações, testes e CI/CD, com validação em produção após o deploy."
+      position: "Full-Stack Software Developer na"
+      date: "fev. 2025 — jul. 2026"
+      summary: "Soluções de software em integrações corporativas, pagamentos, autenticação, performance e fluxos de comunicação com IA, entregues com testes, CI/CD e observabilidade."
       highlights:
-        - "Autenticação redesenhada, eliminando 401s em casos-limite"
-        - "Pagamentos Stripe ponta a ponta com Django REST Framework"
-        - "Cache Redis: latência das rotas cacheadas na ordem de 20–35% menor"
-      stack: ["Python", "Django", "Go", "Vue", "React", "Redis"]
+        - "Servidor MCP e adaptador de mensagens com NATS conectando agentes de IA ao Telegram e WhatsApp"
+        - "Autenticação redesenhada, com cerca de 70% menos erros HTTP 401 recorrentes"
+        - "Cache Redis: tempo de resposta das rotas cacheadas 20–35% menor"
+      stack: ["Python", "Django", "Go", "Vue", "React", "C#", "Redis", "Stripe", "NATS", "MCP"]
       company:
         name: "DW Corp"
         logo: "/logos/DW-Corp-logo.svg"
@@ -55,13 +55,13 @@ experience:
         color: "#27272a"
         colorDark: "#e4e4e7"
     - slug: "serpro"
-      position: "Estagiário na"
-      date: "mai. 2024 — jul. 2025"
-      summary: "Primeiro contato profissional: portais low-code, dashboards e o elo entre quem pede e quem desenvolve."
+      position: "Estagiário de TI na"
+      date: "mai. 2024 — fev. 2025"
+      summary: "Iniciativas de negócio e tecnologia em um grande ambiente federal de TI: levantamento de requisitos com stakeholders e tradução de necessidades em soluções."
       highlights:
-        - "Dashboards em Power BI e modelos em Excel para validar dados"
-        - "Requisitos traduzidos em especificações funcionais junto a PMs e desenvolvedores"
-        - "Planejamento de chatbots com fluxos de diálogo para municípios"
+        - "Reuniões de requisitos com áreas de negócio, convertidas em especificações funcionais"
+        - "Portais web low-code para agilizar fluxos internos"
+        - "Dashboards em Power BI e modelos em Excel para KPIs e validação de dados"
       stack: ["Power BI", "Excel", "Low-code"]
       company:
         name: "Serpro"

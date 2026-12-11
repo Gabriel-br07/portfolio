@@ -1,10 +1,14 @@
 slug: "dwcorp"
-title: "Desenvolvedor backend/full stack na DW Corp"
-description: "Desenvolvedor backend / full stack na DW Corp: autenticação segura, pagamentos Stripe, cache Redis, CI/CD com Playwright e microsserviços."
+title: "Full-Stack Software Developer na DW Corp"
+description: "Full-Stack Software Developer na DW Corp: integrações de agentes de IA com MCP, pagamentos Stripe, autenticação segura, cache Redis, observabilidade e CI/CD."
 themes:
+  - title: "IA aplicada e integração de sistemas"
+    paragraphs:
+      - "Construí um adaptador de mensagens orientado a eventos com Arquitetura Hexagonal, integrando as APIs do Telegram e do WhatsApp por mensageria com NATS."
+      - "Estendi a integração para um servidor MCP, permitindo que agentes de IA interajam com canais externos de comunicação."
   - title: "Autenticação e segurança"
     paragraphs:
-      - "Redesenhei a validação e a persistência de tokens em serviços Python, eliminando 401s em casos-limite e dando mais confiabilidade às sessões."
+      - "Redesenhei a validação e a persistência de tokens em serviços Python, reduzindo em cerca de 70% os erros HTTP 401 recorrentes."
       - "Apliquei padrões alinhados à OWASP: JWT de access e refresh, validação de claims e expiração, e verificação por e-mail em ações sensíveis."
   - title: "Pagamentos e regras de negócio"
     paragraphs:
@@ -13,9 +17,12 @@ themes:
   - title: "Performance"
     paragraphs:
       - "Introduzi middleware de cache Redis para consultas repetidas; em cenários de leitura intensiva, a latência das rotas cacheadas caiu na ordem de 20–35%."
+  - title: "Observabilidade"
+    paragraphs:
+      - "Implementei rastreabilidade de requisições, eventos e tokens, reduzindo em cerca de 30% o tempo de depuração e investigação de incidentes em produção."
   - title: "Qualidade e CI/CD"
     paragraphs:
-      - "Estruturei integração contínua no GitHub Actions com testes unitários, suíte E2E em Playwright e regras de lint e formatação, reduzindo regressões antes do merge."
+      - "Estruturei integração contínua no GitHub Actions com testes unitários, suíte E2E em Playwright e regras de lint e formatação, ajudando a reduzir regressões antes do merge em cerca de 35%."
   - title: "Front-end"
     paragraphs:
       - "Entreguei melhorias de interface em Vue.js e React, estabilizando fluxos de uso e a integração com as APIs."

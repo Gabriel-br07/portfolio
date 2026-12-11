@@ -1,7 +1,11 @@
 slug: "oby"
-title: "Software Developer at Oby Capital"
-description: "Software Developer at Oby Capital: banking integrations, reliable asynchronous processing, receivables portfolio validation and multi-tenant data isolation."
+title: "Full-Stack Software Engineer at Oby Capital"
+description: "Full-Stack Software Engineer at Oby Capital: customer-facing delivery, banking integrations, event-driven processing and GCP infrastructure for a FinTech ERP."
 themes:
+  - title: "Working with customers"
+    paragraphs:
+      - "I work directly with customers and stakeholders to understand business needs, discuss features, demonstrate solutions and gather feedback to improve the user experience."
+      - "I take part in the whole lifecycle: requirements, solution design, development, infrastructure, deployment and continuous improvement."
   - title: "Banking integrations and financial operations"
     paragraphs:
       - "I built and shipped banking integrations with Node.js, TypeScript, Python and PostgreSQL, using cloud jobs for asynchronous execution."
@@ -28,6 +32,12 @@ themes:
     paragraphs:
       - "I implemented multi-tenant isolation in PostgreSQL with tenant_id and school-level scoping, enforced by Row Level Security and integrity triggers."
       - "I modeled the schema through versioned migrations and restricted each guardian to their own records with RLS policies."
+  - title: "Cloud infrastructure"
+    paragraphs:
+      - "I develop and configure cloud services on Google Cloud with Terraform, including Cloud Run Jobs and Cloud Scheduler."
+  - title: "Contact center integration"
+    paragraphs:
+      - "I am integrating telephony and call disposition workflows into the ERP through REST APIs and Socket.IO."
   - title: "AI in development"
     paragraphs:
       - "I used AI coding agents, such as Claude Code, supported by repository-level instructions and review guidelines."
